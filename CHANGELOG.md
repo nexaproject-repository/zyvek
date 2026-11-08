@@ -4,4 +4,4 @@ All notable changes to Zyvek are listed here. Versions follow [Semantic Versioni
 
 ## Unreleased
 
-Zyvek is in development. The first public version will appear here and in [Releases](../../releases).
+Zyvek is in development. The first public version will appear here, with downloads at [zyvek.app](https://zyvek.app/).

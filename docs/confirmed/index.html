@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suscripción confirmada · Zyvek</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Ya estás en la lista: te avisaremos cuando salga Zyvek.">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<style>
+@font-face{font-family:'Manrope';font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1EFF}
+@font-face{font-family:'Quicksand';font-weight:700;font-display:swap;src:url(/assets/fonts/quicksand-latin-700-normal.woff2) format('woff2')}
+:root{--bg:#0B1020;--surface:#141B33;--line:#232C4A;--text:#F2F5FB;--text2:#A3ACBF;--accent:#5B9BFF;--ok:#4ADE80}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text)}
+body{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:32px 16px;font:400 18px/1.55 'Manrope',system-ui,sans-serif;text-align:center;
+background:radial-gradient(60% 50% at 50% 0%,rgba(91,155,255,.16),transparent 70%),radial-gradient(50% 40% at 50% 100%,rgba(155,92,255,.12),transparent 70%),var(--bg)}
+main{max-width:560px;animation:in .9s cubic-bezier(.2,.7,.2,1) both}
+.logo{width:220px;height:auto;margin:0 auto 40px;display:block}
+.ok{width:64px;height:64px;margin:0 auto 24px;border-radius:50%;display:grid;place-items:center;background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.35)}
+h1{font:700 clamp(34px,7vw,48px)/1.1 'Quicksand','Manrope',sans-serif;margin:0 0 16px}
+p{color:var(--text2);margin:0 0 12px}
+.en{font-size:15px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;height:56px;padding:0 28px;margin-top:32px;border-radius:28px;background:var(--text);color:var(--bg);font:700 17px 'Manrope',sans-serif;text-decoration:none}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){main{animation:none}}
+</style>
+</head>
+<body data-title-es="Suscripción confirmada · Zyvek" data-title-en="Subscription confirmed · Zyvek">
+<main>
+<img class="logo" src="/assets/zyvek-horizontal-dark.svg" alt="Zyvek" width="220" height="59">
+<div class="ok" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+<div data-lang-block="es">
+<h1>Ya estás en la lista</h1>
+<p>Gracias por confirmar. Te avisaremos cuando salga Zyvek y solo te escribiremos para novedades importantes.</p>
+<p>Puedes darte de baja cuando quieras desde el enlace al final de cada correo.</p>
+<a class="btn" href="/?lang=es">Volver a zyvek.app</a>
+</div>
+<div data-lang-block="en" lang="en" hidden>
+<h1>You're on the list</h1>
+<p>Thanks for confirming. We'll let you know when Zyvek is out, and we'll only write about important news.</p>
+<p>You can unsubscribe at any time with the link at the end of every email.</p>
+<a class="btn" href="/?lang=en">Back to zyvek.app</a>
+</div>
+</main>
+<script>
+(() => {
+  let l = new URLSearchParams(location.search).get('lang');
+  if (l !== 'es' && l !== 'en') { try { l = localStorage.getItem('zyvek-lang'); } catch (e) {} }
+  if (l !== 'es' && l !== 'en') l = (navigator.language || 'es').toLowerCase().startsWith('es') ? 'es' : 'en';
+  function set(x) {
+    document.querySelectorAll('[data-lang-block]').forEach(el => { el.hidden = el.dataset.langBlock !== x; });
+    document.querySelectorAll('[data-set-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setLang === x)));
+    document.documentElement.lang = x; document.title = document.body.dataset[x === 'en' ? 'titleEn' : 'titleEs'];
+    try { localStorage.setItem('zyvek-lang', x); } catch (e) {}
+  }
+  document.querySelectorAll('[data-set-lang]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); set(b.dataset.setLang); }));
+  set(l);
+})();
+</script>
+</body>
+</html>

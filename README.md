@@ -1,8 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/zyvek-horizontal-dark.svg">
-    <img src=".github/assets/zyvek-horizontal-light.svg" alt="Zyvek" width="360">
-  </picture>
+  <img src="assets/zyvek-horizontal-light.svg" alt="Zyvek" width="360">
 </p>
 
 <p align="center"><b>Multimedia Home Center for Windows</b><br>
@@ -10,7 +7,7 @@ Your Plex libraries, platform charts and smart lights in one place, designed for
 
 ---
 
-> **Status:** in development. There is no public release yet. Watch this repository (*Watch › Custom › Releases*) to be notified when the first version is available.
+> **Status:** in development. There is no public release yet. Sign up at [zyvek.app](https://zyvek.app/) (*Notify me when it’s out*) to get an email when the first version is available.
 
 ## What Zyvek is
 
@@ -27,13 +24,14 @@ Coming later: local libraries, Jellyfin, Emby, Simkl and Home Assistant.
 
 ## Download
 
-Installers will be published in [Releases](../../releases), digitally signed. Zyvek checks for new versions itself and never installs one while you are watching something. Requirements (provisional): Windows 10/11 64-bit, a Plex Media Server account, and an HDR display for HDR playback.
+Installers will be published at [zyvek.app](https://zyvek.app/) (downloads from `download.zyvek.app`), digitally signed, with the [changelog](CHANGELOG.md) as release notes. Zyvek checks for new versions itself and never installs one while you are watching something. Requirements (provisional): Windows 10/11 64-bit, a Plex Media Server account, and an HDR display for HDR playback.
 
 ## Help and feedback
 
 - **Website:** [zyvek.app](https://zyvek.app/)
+- **Website source:** [docs/](docs/), published by Cloudflare
 - **User guide:** [docs/user-guide](docs/user-guide/README.md)
-- **Report a bug or suggest an idea:** [Issues](../../issues/new/choose)
+- **Report a bug or suggest an idea:** [Issues](https://gitlab.com/zyvek-app/zyvek/-/issues/new) (free GitLab account), or write to info@zyvek.app
 - **Security problems:** see [SECURITY.md](SECURITY.md); please do not open a public issue.
 
 ## License
