@@ -29,7 +29,7 @@ Installers will be published at [zyvek.app](https://zyvek.app/) (downloads from 
 ## Help and feedback
 
 - **Website:** [zyvek.app](https://zyvek.app/)
-- **Website source:** [docs/](docs/), published by Cloudflare
+- **Website source:** [docs/](docs/), published with GitLab Pages at zyvek.app
 - **User guide:** [docs/user-guide](docs/user-guide/README.md)
 - **Report a bug or suggest an idea:** [Issues](https://gitlab.com/zyvek-app/zyvek/-/issues/new) (free GitLab account), or write to info@zyvek.app
 - **Security problems:** see [SECURITY.md](SECURITY.md); please do not open a public issue.

@@ -1,0 +1,13 @@
+# Publishes the website in docs/ to GitLab Pages (zyvek.app). See ADR-0028 in the private repository.
+pages:
+  stage: deploy
+  image: alpine:3.20
+  script:
+    - rm -rf public
+    - cp -r docs public
+    - rm -rf public/user-guide
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
