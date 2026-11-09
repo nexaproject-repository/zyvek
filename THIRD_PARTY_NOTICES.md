@@ -6,9 +6,9 @@ Zyvek includes or uses the components and services below. Each is distributed un
 
 | Component | Use | License |
 |---|---|---|
-| [mpv / libmpv](https://mpv.io) | Video playback engine | GNU LGPL 2.1 or later (built without GPL-only parts) |
-| [FFmpeg](https://ffmpeg.org) | Audio and video decoding | GNU LGPL 2.1 or later (built without GPL-only parts) |
-| [libplacebo](https://code.videolan.org/videolan/libplacebo) | Rendering, HDR tone mapping | GNU LGPL 2.1 or later |
+| [mpv / libmpv](https://mpv.io) | Video playback engine | GNU LGPL; the official LGPL build published by the mpv project, which states it as LGPL version 3 (built without GPL-only parts) |
+| [FFmpeg](https://ffmpeg.org) | Audio and video decoding, inside libmpv | GNU LGPL, LGPL variant built without GPL-only parts (version 2.1 or later, or version 3; the exact configuration is listed with each release) |
+| [libplacebo](https://code.videolan.org/videolan/libplacebo) | Rendering, HDR tone mapping, inside libmpv | GNU LGPL 2.1 or later |
 | [.NET](https://dotnet.microsoft.com) | Runtime | MIT |
 | [Avalonia](https://avaloniaui.net) | User interface | MIT |
 | [Quicksand](https://fonts.google.com/specimen/Quicksand), [Manrope](https://fonts.google.com/specimen/Manrope) | Fonts | SIL Open Font License 1.1 |
@@ -24,7 +24,9 @@ The intro music, the setup music and the interface sounds are built from recordi
 
 ### LGPL components
 
-libmpv, FFmpeg and libplacebo are dynamically linked and can be replaced by the user with compatible builds. Their source code, and the exact build configuration used by Zyvek, will be available at the location given in each release notes. The LGPL rights apply to those components only.
+Zyvek uses the official LGPL build of libmpv for Windows published with each stable mpv release (for example `libmpv-v0.42.0-x86_64-w64-mingw32-lgpl.zip`), which contains FFmpeg, libplacebo and other libraries under the LGPL or more permissive licenses. It ships as a separate file (`libmpv-2.dll`) and can be replaced by the user with a compatible build; Zyvek does not refuse a replaced library.
+
+Each release's notes give the exact mpv release and archive used, and where to get the corresponding source code (the mpv release tag and the FFmpeg version and configuration of that build). The license texts ship in the installer's `licenses/` folder. As the public license says, the GNU LGPL rights (including modifying or replacing these libraries, and reverse engineering Zyvek to debug such modifications) apply to these components and are not limited by Zyvek's own license.
 
 ## Services
 
