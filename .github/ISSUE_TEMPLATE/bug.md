@@ -1,3 +1,9 @@
+---
+name: Bug
+about: Something in Zyvek does not work as it should
+labels: bug
+---
+
 <!-- Thanks for helping improve Zyvek. Please do not include passwords, tokens or personal data. Security problems: write to info@zyvek.app instead of opening an issue. -->
 
 **Zyvek version** (Settings › About Zyvek):
@@ -19,5 +25,3 @@ Useful for playback, HDR and audio issues.
 
 ### Diagnostics
 Settings › About › Diagnostics lets you save logs. Attach the file here.
-
-/label ~bug
