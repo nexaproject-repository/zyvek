@@ -1,5 +1,5 @@
-# Publishes the website in docs/ to GitHub Pages. It is the GitHub Actions version of the pages job in
-# .gitlab-ci.yml: the same files, without docs/user-guide (the guide is read in the repository, not on the site).
+# Publishes the website in docs/ to GitHub Pages (zyvek.app), without docs/user-guide (the guide is read in the
+# repository, not on the site).
 # It runs on a GitHub-hosted runner, free for public repositories, and never on our own Windows runner: a public
 # repository must not hand a self-hosted machine to pull requests from forks.
 # Needs, once: Settings > Pages > Build and deployment > Source: GitHub Actions.
@@ -15,7 +15,7 @@ permissions:
   pages: write
   id-token: write
 
-# A newer run replaces the one in progress, like the GitLab job (interruptible).
+# A newer run replaces the one in progress.
 concurrency:
   group: pages
   cancel-in-progress: true
