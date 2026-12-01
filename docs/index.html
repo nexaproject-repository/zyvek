@@ -136,14 +136,15 @@ footer{padding:48px 0 60px;border-top:1px solid rgba(255,255,255,.05);font-size:
 <main>
   <div class="wrap hero">
     <svg class="iso" viewBox="7.5 7.5 85 85" role="img" aria-label="Zyvek"><defs><linearGradient id="zg" gradientUnits="userSpaceOnUse" x1="15" y1="15" x2="85" y2="85"><stop offset="0" stop-color="#5B9BFF"/><stop offset="1" stop-color="#9B5CFF"/></linearGradient></defs><g fill="none" stroke="url(#zg)"><path d="M12 62 V38 A26 26 0 0 1 38 12 H62 M88 38 V62 A26 26 0 0 1 62 88 H38" stroke-width="9"/><path d="M33 33 H67 L33 67 H67" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
-    <span class="badge"><i></i><span data-i18n="badge">En desarrollo · gratis para Windows</span></span>
+    <span class="badge"><i></i><span data-i18n="badge">Beta · gratis para Windows</span></span>
     <h1 data-i18n="h1">Tu centro multimedia, pensado para la tele</h1>
     <p class="lead" data-i18n="lead">Zyvek reproduce tus bibliotecas de Plex en 4K HDR con su propio reproductor, te prepara un Inicio a tu medida y hace que tus luces Philips Hue sigan la imagen. Todo con el mando, desde el sofá.</p>
     <div class="ctas">
-      <a class="btn primary" href="https://news.zyvek.app/es" rel="noopener" id="cta-notify" data-i18n="cta_notify">Avísame cuando salga</a>
+      <a class="btn primary" href="https://github.com/nexaproject-repository/zyvek/releases/latest" rel="noopener" data-i18n="cta_download">Descargar para Windows</a>
       <a class="btn" href="#funciones" data-i18n="cta_more">Qué hace Zyvek</a>
+      <a class="btn" href="https://news.zyvek.app/es" rel="noopener" id="cta-notify" data-i18n="cta_notify">Avísame de las novedades</a>
     </div>
-    <p class="small" data-i18n="notify_hint">Solo te pedimos el correo, para avisarte cuando salga la primera versión. Puedes darte de baja cuando quieras.</p>
+    <p class="small" data-i18n="download_hint">Versión beta. Es un zip: descomprímelo en una carpeta y abre Zyvek.exe. La descarga no está firmada, así que Windows puede mostrar el aviso «editor desconocido» de SmartScreen.</p>
   </div>
 
   <section id="funciones">
@@ -208,7 +209,7 @@ footer{padding:48px 0 60px;border-top:1px solid rgba(255,255,255,.05);font-size:
       <details><summary data-i18n="q2">¿Qué necesito?</summary><p data-i18n="a2">Un PC con Windows 10 u 11 de 64 bits conectado a la tele y una cuenta de Plex con un servidor. Para ver contenido HDR, una pantalla compatible con HDR. Los requisitos definitivos se publicarán con la primera versión.</p></details>
       <details><summary data-i18n="q3">¿Necesito Plex Pass?</summary><p data-i18n="a3">No para ver tu propio servidor en casa. Plex exige Plex Pass o Remote Watch Pass para ver servidores fuera de casa desde apps de terceros, por ejemplo una biblioteca que te comparte un amigo. Zyvek te lo explica cuando ocurre.</p></details>
       <details><summary data-i18n="q4">¿Y mis datos?</summary><p data-i18n="a4">Zyvek no tiene cuentas propias ni servidores: tus perfiles, tu lista y tus ajustes se guardan en tu equipo. Solo se conecta a los servicios que tú eliges, como Plex, TMDB o tu puente Hue.</p></details>
-      <details><summary data-i18n="q5">¿Cuándo sale?</summary><p data-i18n="a5">Está en desarrollo. Pulsa «Avísame cuando salga», deja tu correo y te avisaremos cuando salga la primera versión.</p></details>
+      <details><summary data-i18n="q5">¿Cómo lo instalo?</summary><p data-i18n="a5">Pulsa «Descargar para Windows» y baja el zip de la última versión. Descomprímelo en una carpeta y abre Zyvek.exe. Es una beta sin firmar: si Windows muestra el aviso «editor desconocido» de SmartScreen, pulsa «Más información» y «Ejecutar de todas formas». Después Zyvek se actualiza solo.</p></details>
       <details><summary data-i18n="q6">¿Cómo informo de un fallo o propongo una idea?</summary><p data-i18n="a6">En «Fallos e ideas», al pie de esta página (necesitas una cuenta gratuita de GitHub), o escribiendo a info@zyvek.app. Si es un problema de seguridad, escribe a info@zyvek.app y no lo publiques.</p></details>
     </div>
   </section>
@@ -237,11 +238,11 @@ footer{padding:48px 0 60px;border-top:1px solid rgba(255,255,255,.05);font-size:
 (() => {
   const EN = {
     nav_features: 'Features', nav_roadmap: 'Roadmap', nav_faq: 'FAQ',
-    badge: 'In development · free for Windows',
+    badge: 'Beta · free for Windows',
     h1: 'Your media center, made for the TV',
     lead: 'Zyvek plays your Plex libraries in 4K HDR with its own player, builds a Home that fits you and makes your Philips Hue lights follow the picture. All with the remote, from the sofa.',
-    cta_notify: 'Notify me when it’s out', cta_more: 'What Zyvek does',
-    notify_hint: 'We only ask for your email, to let you know when the first version is out. You can unsubscribe at any time.',
+    cta_download: 'Download for Windows', cta_notify: 'Notify me about new versions', cta_more: 'What Zyvek does',
+    download_hint: 'Beta version. It is a zip: unpack it into a folder and open Zyvek.exe. The download is not signed, so Windows may show the SmartScreen “unknown publisher” warning.',
     f_eyebrow: 'Features', f_h2: 'Everything you watch at home, in one place',
     f_sub: 'Zyvek turns the living-room PC into a real media center. No desktop windows, no mouse, no jumping between apps.',
     c1_t: 'Its own 4K HDR player', c1_p: 'Plays your Plex libraries without another app: HDR10, converted Dolby Vision, automatic refresh-rate matching and Dolby Atmos or DTS-HD audio to your soundbar.',
@@ -266,7 +267,7 @@ footer{padding:48px 0 60px;border-top:1px solid rgba(255,255,255,.05);font-size:
     q2: 'What do I need?', a2: 'A 64-bit Windows 10 or 11 PC connected to the TV and a Plex account with a server. For HDR content, an HDR-capable display. Final requirements will be published with the first version.',
     q3: 'Do I need Plex Pass?', a3: 'Not to watch your own server at home. Plex requires Plex Pass or Remote Watch Pass to watch servers outside your home from third-party apps, for example a library a friend shares with you. Zyvek explains it when it happens.',
     q4: 'What about my data?', a4: 'Zyvek has no accounts or servers of its own: your profiles, watchlist and settings stay on your PC. It only connects to the services you choose, such as Plex, TMDB or your Hue bridge.',
-    q5: 'When is it out?', a5: 'It is in development. Press “Notify me when it’s out”, leave your email and we’ll let you know when the first version is out.',
+    q5: 'How do I install it?', a5: 'Press “Download for Windows” and get the zip of the latest version. Unpack it into a folder and open Zyvek.exe. It is an unsigned beta: if Windows shows the SmartScreen “unknown publisher” warning, press “More info” and “Run anyway”. After that Zyvek updates itself.',
     q6: 'How do I report a bug or suggest an idea?', a6: 'Use “Bugs and ideas” at the bottom of this page (you need a free GitHub account), or write to info@zyvek.app. For a security problem, write to info@zyvek.app and do not post it publicly.',
     l_guide: 'User guide', l_issues: 'Bugs and ideas', l_license: 'License', l_notices: 'Third-party notices', l_security: 'Security', l_privacy: 'Privacy',
     legal: 'This product uses the TMDB API but is not endorsed or certified by TMDB. Plex is a trademark of Plex, Inc.; Philips and Hue are trademarks of Signify. Zyvek is not affiliated with them. Netflix and other platform names belong to their owners.',

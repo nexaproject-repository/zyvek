@@ -2,6 +2,13 @@
 
 All notable changes to Zyvek are listed here. Versions follow [Semantic Versioning](https://semver.org).
 
-## Unreleased
+## 0.9.0-beta — 2026-12-01
 
-Zyvek is in development. The first public version will appear here, with downloads at [zyvek.app](https://zyvek.app/).
+First public beta, as a direct download for 64-bit Windows 10 and 11.
+
+- Plays Plex libraries in 4K HDR with its own built-in player.
+- A Home made for the TV and the remote, with profiles and a watchlist.
+- Philips Hue lights follow the picture.
+- Updates itself, never while you are watching something.
+
+Each build is published in [Releases](https://github.com/nexaproject-repository/zyvek/releases) as `0.9.0-beta.<build>`. The download is not signed, so Windows may show the SmartScreen *unknown publisher* warning.

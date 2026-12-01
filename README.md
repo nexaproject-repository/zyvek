@@ -7,7 +7,7 @@ Your Plex libraries, platform charts and smart lights in one place, designed for
 
 ---
 
-> **Status:** in development. There is no public release yet. Sign up at [zyvek.app](https://zyvek.app/) (*Notify me when it’s out*) to get an email when the first version is available.
+> **Status:** public beta. Download the latest version from [zyvek.app](https://zyvek.app/) or from [Releases](https://github.com/nexaproject-repository/zyvek/releases/latest).
 
 ## What Zyvek is
 
@@ -24,7 +24,7 @@ Coming later: local libraries, Jellyfin, Emby, Simkl and Home Assistant.
 
 ## Download
 
-Installers will be published at [zyvek.app](https://zyvek.app/) (downloads from `download.zyvek.app`), digitally signed, with the [changelog](CHANGELOG.md) as release notes. Zyvek checks for new versions itself and never installs one while you are watching something. Requirements (provisional): Windows 10/11 64-bit, a Plex Media Server account, and an HDR display for HDR playback.
+Each version is published in [Releases](https://github.com/nexaproject-repository/zyvek/releases/latest) as a zip, with the [changelog](CHANGELOG.md) as release notes: unpack it into a folder and open `Zyvek.exe`. The download is not signed, so Windows may show the SmartScreen *unknown publisher* warning. Zyvek checks for new versions itself (from `download.zyvek.app`) and never installs one while you are watching something. Requirements (provisional): Windows 10/11 64-bit, a Plex Media Server account, and an HDR display for HDR playback.
 
 ## Help and feedback
 
