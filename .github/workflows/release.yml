@@ -2,8 +2,9 @@
 # The website's download button points to the latest release.
 # It is started by hand (Actions > Release > Run workflow): a version is public only when the owner says so.
 # The zip is not built here. It is the direct download already published at download.zyvek.app by the private
-# repository's CI, the same file the app's own updater installs: this job downloads it, checks it against the size
-# and SHA-256 its update feed gives, and attaches it. It needs no secrets.
+# repository's CI, the same file the app's own updater installs: this job downloads the update feed, checks its
+# Ed25519 signature against Zyvek's public key (as the app does), downloads the zip, checks it against the size and
+# SHA-256 the signed feed gives, and attaches it. It needs no secrets.
 name: Release
 
 on:
@@ -27,6 +28,8 @@ jobs:
     timeout-minutes: 20
     env:
       FEED_URL: https://download.zyvek.app/releases.win.json
+      # Zyvek's feed signing public key (raw 32-byte Ed25519 key, Base64): the one built into the app. Public by nature.
+      FEED_PUBLIC_KEY: ORDgufgOPVPD2A2XWkmRd3pfCwzvbOlur/OCArbn9r0=
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
@@ -35,6 +38,13 @@ jobs:
         run: |
           set -euo pipefail
           curl -fsSL "$FEED_URL" -o feed.json
+          # The feed must carry Zyvek's signature, exactly as the app demands before it updates: a feed someone
+          # else put there is never released. The prefix turns the raw key into the form openssl reads.
+          curl -fsSL "$FEED_URL.sig" -o feed.sig
+          printf -- '-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA%s\n-----END PUBLIC KEY-----\n' "$FEED_PUBLIC_KEY" > feed-key.pem
+          tr -d ' \r\n' < feed.sig | base64 -d > feed.sig.bin
+          openssl pkeyutl -verify -pubin -inkey feed-key.pem -rawin -in feed.json -sigfile feed.sig.bin \
+            || { echo "::error::The update feed's signature does not match Zyvek's public key: nothing released."; exit 1; }
           version=$(jq -er '.Assets[0].Version' feed.json)
           file=$(jq -er '.Assets[0].FileName' feed.json)
           sha=$(jq -er '.Assets[0].SHA256' feed.json | tr 'A-F' 'a-f')
