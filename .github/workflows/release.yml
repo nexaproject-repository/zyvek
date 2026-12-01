@@ -1,0 +1,101 @@
+# Publishes a version of Zyvek as a GitHub release of this repository, with the compiled zip.
+# The website's download button points to the latest release.
+# It is started by hand (Actions > Release > Run workflow): a version is public only when the owner says so.
+# The zip is not built here. It is the direct download already published at download.zyvek.app by the private
+# repository's CI, the same file the app's own updater installs: this job downloads it, checks it against the size
+# and SHA-256 its update feed gives, and attaches it. It needs no secrets.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      draft:
+        description: Create the release as a draft, to review it before it is public
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      FEED_URL: https://download.zyvek.app/releases.win.json
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: The version published at download.zyvek.app
+        id: feed
+        run: |
+          set -euo pipefail
+          curl -fsSL "$FEED_URL" -o feed.json
+          version=$(jq -er '.Assets[0].Version' feed.json)
+          file=$(jq -er '.Assets[0].FileName' feed.json)
+          sha=$(jq -er '.Assets[0].SHA256' feed.json | tr 'A-F' 'a-f')
+          size=$(jq -er '.Assets[0].Size' feed.json)
+          # The values come from a download: they go into commands and file names, so they must look as expected.
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]] || { echo "Unexpected version: $version"; exit 1; }
+          [[ "$file" =~ ^Zyvek-[0-9A-Za-z.-]+-win-x64\.zip$ ]] || { echo "Unexpected file name: $file"; exit 1; }
+          [[ "$sha" =~ ^[0-9a-f]{64}$ ]] || { echo "Unexpected SHA-256"; exit 1; }
+          [[ "$size" =~ ^[0-9]+$ ]] || { echo "Unexpected size"; exit 1; }
+          {
+            echo "version=$version"
+            echo "file=$file"
+            echo "sha=$sha"
+            echo "size=$size"
+          } >> "$GITHUB_OUTPUT"
+          echo "Version $version ($file)"
+      - name: Not released yet
+        env:
+          TAG: v${{ steps.feed.outputs.version }}
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "::error::$TAG is already released. Publish a newer build at download.zyvek.app first."
+            exit 1
+          fi
+      - name: Download and check the zip
+        env:
+          FILE: ${{ steps.feed.outputs.file }}
+          SHA: ${{ steps.feed.outputs.sha }}
+          SIZE: ${{ steps.feed.outputs.size }}
+        run: |
+          set -euo pipefail
+          curl -fSL "https://download.zyvek.app/$FILE" -o "$FILE"
+          actual=$(stat -c %s "$FILE")
+          [[ "$actual" == "$SIZE" ]] || { echo "Size $actual does not match the feed ($SIZE)"; exit 1; }
+          echo "$SHA  $FILE" > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+      - name: Release notes
+        env:
+          VERSION: ${{ steps.feed.outputs.version }}
+          FILE: ${{ steps.feed.outputs.file }}
+          SHA: ${{ steps.feed.outputs.sha }}
+        run: |
+          cat > notes.md <<EOF
+          Zyvek $VERSION for 64-bit Windows 10 and 11.
+
+          **Install:** download \`$FILE\`, unpack it into a folder and open \`Zyvek.exe\`. After that Zyvek updates itself.
+
+          The download is not signed, so Windows may show the SmartScreen *unknown publisher* warning: press *More info* and *Run anyway*.
+
+          What is new: [CHANGELOG](https://github.com/$GITHUB_REPOSITORY/blob/main/CHANGELOG.md). Website: [zyvek.app](https://zyvek.app/).
+
+          SHA-256: \`$SHA\`
+          EOF
+      # Not marked as a pre-release, although it is a beta: the website links to "latest", which skips pre-releases.
+      - name: Create the release
+        env:
+          VERSION: ${{ steps.feed.outputs.version }}
+          FILE: ${{ steps.feed.outputs.file }}
+          DRAFT: ${{ inputs.draft }}
+        run: |
+          set -euo pipefail
+          args=(--title "Zyvek $VERSION" --notes-file notes.md --target "$GITHUB_SHA")
+          if [[ "$DRAFT" == "true" ]]; then args+=(--draft); else args+=(--latest); fi
+          gh release create "v$VERSION" "$FILE" SHA256SUMS.txt "${args[@]}"
