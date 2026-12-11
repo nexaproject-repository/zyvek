@@ -2,6 +2,18 @@
 
 All notable changes to Zyvek are listed here. Versions follow [Semantic Versioning](https://semver.org).
 
+## 0.10.0-beta — 2026-12-11
+
+Zyvek has a whole new look, with its new neon identity, and is easier to use from the sofa.
+
+- A new menu, simpler to move around with the remote.
+- A new Home that puts what to watch front and centre, including what is popular right now.
+- Richer title pages, with trailers, also for titles you don't have yet.
+- A redesigned player.
+- New settings for profiles, the remote and the lights, and a friendlier first start.
+
+If you already have Zyvek, it updates on its own.
+
 ## 0.9.0-beta — 2026-12-01
 
 First public beta, as a direct download for 64-bit Windows 10 and 11.
