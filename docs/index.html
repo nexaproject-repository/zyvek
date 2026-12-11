@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self' mailto:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self' mailto:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Zyvek · Multimedia Home Center para Windows</title>
 <meta name="description" content="Zyvek es un centro multimedia gratuito para Windows: tus bibliotecas de Plex en un reproductor propio 4K HDR, perfiles para toda la casa y luces Philips Hue que siguen la imagen. Diseñado para la tele y el mando.">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#120C08">
 <meta property="og:title" content="Zyvek · Multimedia Home Center">
-<meta property="og:description" content="Tus bibliotecas de Plex en 4K HDR, diseñado para la tele y el mando. Gratis, para Windows.">
+<meta property="og:description" content="Tu PC, convertido en el cine de tu tele. Tus bibliotecas de Plex en 4K HDR, con el mando. Gratis, para Windows.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://zyvek.app/">
 <meta property="og:image" content="https://zyvek.app/assets/zyvek-social.png">
@@ -20,273 +20,603 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <style>
-@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(assets/fonts/manrope-latin-wght-normal.woff2) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(assets/fonts/manrope-latin-ext-wght-normal.woff2) format('woff2-variations');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Quicksand';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/quicksand-latin-600-normal.woff2) format('woff2')}
-@font-face{font-family:'Quicksand';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/quicksand-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-weight:200 800;font-display:swap;src:url(assets/fonts/manrope-latin-wght-normal.woff2) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Manrope';font-weight:200 800;font-display:swap;src:url(assets/fonts/manrope-latin-ext-wght-normal.woff2) format('woff2-variations');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Quicksand';font-weight:600;font-display:swap;src:url(assets/fonts/quicksand-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Quicksand';font-weight:700;font-display:swap;src:url(assets/fonts/quicksand-latin-700-normal.woff2) format('woff2')}
 :root{
-  --bg:#0B1020;--deep:#070B17;--surface:#141B33;--line:#232C4A;--accent:#5B9BFF;--violet:#9B5CFF;--lilac:#C9B3FF;
-  --ok:#4ADE80;--text:#F2F5FB;--text2:#A3ACBF;
-  --fd:'Quicksand',ui-rounded,'Segoe UI',system-ui,sans-serif;--fb:'Manrope','Segoe UI',system-ui,sans-serif;
+  --noche:#120C08;--noche2:#0B0705;--surface:#1E1610;--line:#3A2E24;
+  --ambar:#FFB547;--brasa:#FF7A1A;--luz:#FFF4D6;--text:#FFFFFF;--text2:#B8A894;--dim:#4A3B2E;
+  --fd:'Quicksand',ui-rounded,system-ui,sans-serif;--fb:'Manrope',system-ui,sans-serif;
   --ease:cubic-bezier(.16,1,.3,1);color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;overflow-x:clip}
-body{margin:0;background:var(--bg);color:var(--text);font:400 18px/1.6 var(--fb);-webkit-font-smoothing:antialiased;overflow-x:clip}
+html{overflow-x:clip}
+body{margin:0;background:var(--noche);color:var(--text);font:400 18px/1.6 var(--fb);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
-img,svg{max-width:100%}
-.wrap{max-width:1160px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
-/* room light: the edges of the page glow like Hue lights around a TV */
-.room{position:fixed;inset:0;pointer-events:none;z-index:0;background:
-  radial-gradient(60vw 70vh at -8% 30%,rgba(46,107,255,.22),transparent 70%),
-  radial-gradient(55vw 70vh at 108% 40%,rgba(138,59,255,.20),transparent 70%),
-  radial-gradient(70vw 40vh at 50% 115%,rgba(27,46,107,.35),transparent 70%);animation:breathe 14s ease-in-out infinite alternate}
-@keyframes breathe{to{filter:hue-rotate(-18deg) brightness(1.12)}}
-main,header,footer{position:relative;z-index:1}
-/* header */
-header{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);background:rgba(11,16,32,.72);border-bottom:1px solid rgba(255,255,255,.05)}
-.bar{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
-.bar img{height:34px;width:auto;display:block}
-.nav{display:flex;align-items:center;gap:26px;font-size:15px;font-weight:600;color:var(--text2)}
-.nav a{text-decoration:none}.nav a:hover{color:var(--text)}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:28px}
+
+/* ---------- top bar ---------- */
+.bar{position:fixed;top:0;left:0;right:0;z-index:50;height:64px;border-bottom:1px solid transparent;display:flex;align-items:center;transition:background .4s,border-color .4s}
+.bar.solid{background:rgba(18,12,8,.72);backdrop-filter:saturate(1.4) blur(18px);-webkit-backdrop-filter:saturate(1.4) blur(18px);border-bottom:1px solid rgba(255,181,71,.08)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:1280px}
+.bar .logo{height:26px;width:auto}
+.bar nav{display:flex;align-items:center;gap:28px;font-size:14px;font-weight:600;color:var(--text2)}
+.bar nav a{text-decoration:none;transition:color .2s}.bar nav a:hover{color:var(--luz)}
+.pill{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 18px;border-radius:999px;background:var(--ambar);color:var(--noche)!important;font:800 14px var(--fb);text-decoration:none;box-shadow:0 0 0 0 rgba(255,122,26,0);transition:box-shadow .3s,transform .2s}
+.pill:hover{box-shadow:0 0 28px rgba(255,122,26,.55);transform:translateY(-1px)}
+@media (max-width:820px){.bar nav .opt{display:none}}
 .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-.lang button{background:none;border:0;color:var(--text2);font:700 13px var(--fb);padding:6px 12px;cursor:pointer}
-.lang button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
-@media (max-width:760px){.nav .opt{display:none}}
-/* hero */
-.hero{padding-block:110px 90px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:26px}
-.iso{width:150px;height:150px;filter:drop-shadow(0 0 60px rgba(120,130,255,.45))}
-.badge{display:inline-flex;align-items:center;gap:10px;padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(20,27,51,.6);font-size:14px;font-weight:700;color:var(--lilac);letter-spacing:.04em}
-.badge i{width:8px;height:8px;border-radius:50%;background:var(--lilac);box-shadow:0 0 12px var(--lilac)}
-h1{margin:0;font:700 clamp(40px,6.4vw,76px)/1.04 var(--fd);letter-spacing:-.02em;text-wrap:balance;max-width:900px}
-.lead{margin:0;font-size:clamp(18px,2.2vw,22px);color:#CDD4E2;max-width:760px;text-wrap:pretty}
-.ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:8px}
-.btn{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 28px;border-radius:28px;font:700 17px var(--fb);text-decoration:none;border:1px solid var(--line);background:rgba(255,255,255,.04)}
-.btn.primary{background:var(--text);color:var(--bg);border-color:var(--text)}
-.btn:hover{transform:translateY(-1px)}
-.btn:focus-visible,.lang button:focus-visible,.nav a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.small{font-size:14px;color:var(--text2)}
-/* sections */
-section{padding:84px 0;border-top:1px solid rgba(255,255,255,.04)}
-.eyebrow{font:800 13px var(--fb);letter-spacing:.2em;text-transform:uppercase;color:var(--text2);margin:0 0 12px}
-h2{margin:0 0 14px;font:700 clamp(30px,4vw,44px)/1.1 var(--fd);letter-spacing:-.01em;text-wrap:balance}
-.sub{margin:0 0 40px;color:#C4CBD9;max-width:720px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-@media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){.grid{grid-template-columns:1fr}}
-.card{padding:26px;border-radius:22px;background:rgba(20,27,51,.55);border:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;gap:10px;min-width:0}
-.card .ic{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:rgba(91,155,255,.12);color:#9CC0FF}
-.card h3{margin:4px 0 0;font:700 21px/1.25 var(--fd)}
-.card p{margin:0;font-size:16px;color:var(--text2)}
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s}
-@media (max-width:760px){.steps{grid-template-columns:1fr}}
-.step{padding:24px 26px;border-left:2px solid var(--accent);background:linear-gradient(90deg,rgba(91,155,255,.08),transparent);border-radius:0 18px 18px 0}
-.step b{display:block;font:700 20px var(--fd);margin-bottom:6px}
-.step span{font-size:16px;color:var(--text2)}
-/* light band */
-.lights{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
-@media (max-width:860px){.lights{grid-template-columns:1fr}}
-.tv{position:relative;aspect-ratio:16/10;max-width:100%;border-radius:24px;background:#05070F;border:1px solid var(--line);overflow:visible}
-.tv::before{content:"";position:absolute;inset:-40px;border-radius:60px;background:conic-gradient(from 0deg,#2E6BFF,#8A3BFF,#E0408F,#FF7A2E,#18B07A,#2E6BFF);filter:blur(46px);opacity:.55;z-index:-1;animation:spin 18s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.tv .scr{position:absolute;inset:14px;border-radius:14px;background:linear-gradient(120deg,#0E1B3F,#2A1450 55%,#0B2A3A);display:flex;align-items:center;justify-content:center}
-.tv .scr svg{width:28%;opacity:.95}
-/* roadmap */
-.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-@media (max-width:760px){.road{grid-template-columns:1fr}}
-.col{padding:24px;border-radius:20px;border:1px solid rgba(255,255,255,.07);background:rgba(20,27,51,.45)}
-.col h3{margin:0 0 12px;font:700 19px var(--fd);display:flex;align-items:center;gap:10px}
-.col h3 i{width:10px;height:10px;border-radius:50%}
-.col ul{margin:0;padding-left:18px;color:#C4CBD9;font-size:16px;display:flex;flex-direction:column;gap:6px}
-/* faq */
-details{border-bottom:1px solid var(--line);padding:18px 0}
-summary{cursor:pointer;font:700 19px var(--fd);list-style:none;display:flex;justify-content:space-between;gap:16px}
+.lang button{background:none;border:0;color:var(--text2);font:700 12px var(--fb);padding:6px 10px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ambar);color:var(--noche)}
+.legal{margin-top:18px;max-width:900px;line-height:1.6;font-size:13px}
+
+/* ---------- neon helpers ---------- */
+.tube{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.neon-text{color:var(--luz);text-shadow:0 0 6px rgba(255,181,71,.9),0 0 22px rgba(255,122,26,.7),0 0 60px rgba(255,122,26,.45)}
+.eyebrow{font:800 13px var(--fb);letter-spacing:.22em;text-transform:uppercase;color:var(--ambar);margin:0 0 16px}
+h1,h2,h3{font-family:var(--fd);font-weight:700;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2.big{font-size:clamp(44px,7vw,96px);line-height:1}
+.lede{font-size:clamp(18px,1.8vw,22px);color:var(--text2);max-width:680px;text-wrap:pretty}
+.lede b{color:var(--luz);font-weight:700}
+
+/* reveal on enter */
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}
+
+/* ---------- 1 · hero: the TV switches on ---------- */
+.hero{height:340vh;position:relative}
+.hero .stage{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
+.hero .glow{position:absolute;inset:-20%;background:radial-gradient(40% 35% at 50% 38%,rgba(255,122,26,.20),transparent 70%);pointer-events:none}
+.hero .copy{position:absolute;top:0;left:0;right:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;padding:72px 24px 0;will-change:transform,opacity}
+.hero .mark{width:min(560px,78vw);height:auto;overflow:visible}
+.hero h1{font-size:clamp(32px,4.4vw,58px);line-height:1.06;max-width:900px}
+.hero h1 em{font-style:normal;color:var(--ambar)}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 28px;border-radius:999px;font:800 16px var(--fb);text-decoration:none;border:1px solid var(--line);color:var(--luz);transition:all .25s}
+.btn:hover{border-color:var(--ambar);box-shadow:0 0 0 1px var(--ambar),0 0 24px rgba(255,122,26,.35)}
+.btn.primary{background:var(--ambar);color:var(--noche);border-color:var(--ambar)}
+.btn.primary:hover{box-shadow:0 0 36px rgba(255,122,26,.6)}
+.small{font-size:13px;color:var(--text2)}
+.hero .tvwrap{position:absolute;left:50%;top:50%;width:min(1100px,88vw);aspect-ratio:1920/1036;perspective:1400px;transform:translate(-50%,-50%);will-change:transform}
+.tv{position:relative;width:100%;height:100%;border-radius:18px;background:#000;box-shadow:0 0 0 10px #0d0907,0 0 0 11px #2a2019,0 40px 120px rgba(0,0,0,.8);transform-origin:50% 100%;will-change:transform}
+.tv img,.tv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:14px;background:#120C08}
+.tv .scr-on{opacity:0;transition:opacity .7s ease}.tv.booted .scr-on{opacity:1}.tv .ambient{transition:opacity 1.2s ease}.tv.booted .ambient{opacity:.9}
+.tv .ambient{position:absolute;inset:-12%;z-index:-1;border-radius:80px;background:radial-gradient(closest-side,rgba(255,122,26,.55),rgba(255,122,26,0));filter:blur(40px);opacity:0}
+.scrollhint{opacity:0;animation:hin 1s 1.9s forwards;position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--text2);display:flex;flex-direction:column;align-items:center;gap:8px}
+.scrollhint i{width:2px;height:34px;border-radius:2px;background:linear-gradient(var(--ambar),transparent);animation:drip 2s var(--ease) infinite}
+@keyframes hin{to{opacity:1}}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.hero .caption{position:absolute;bottom:5vh;left:0;right:0;text-align:center;opacity:0}
+.hero .caption h2{font-size:clamp(28px,3.4vw,44px)}
+.hero .caption p{margin:8px 0 0;color:var(--text2)}
+
+/* ignition of the neon mark */
+.mark .halo{opacity:0}
+.mark .core,.mark .line{stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
+.lit .mark .line,.lit .mark .core{animation:draw 1.1s var(--ease) forwards}
+.lit .mark .yvek{animation:flick 1.2s steps(1) .9s forwards}
+.lit .mark .halo{animation:halo 1.6s ease-out .5s forwards}
+.mark .yvek{opacity:0}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes halo{0%{opacity:0}30%{opacity:.9}38%{opacity:.25}46%{opacity:.85}100%{opacity:.85}}
+@keyframes flick{0%{opacity:.6}10%{opacity:0}20%{opacity:1}30%{opacity:.3}45%{opacity:1}100%{opacity:1}}
+.hero .fade-in{opacity:0;transform:translateY(16px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.lit .fade-in{opacity:1;transform:none}
+.lit .fade-in.t1{transition-delay:1.2s}.lit .fade-in.t2{transition-delay:1.45s}.lit .fade-in.t3{transition-delay:1.7s}
+
+
+.hero h1{opacity:0;transform:translateY(16px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.lit h1{opacity:1;transform:none;transition-delay:.1s}
+.minipc{width:min(640px,82vw);height:auto;max-height:44vh;overflow:visible;opacity:0;transform:translateY(50px) scale(.96);transition:opacity 1.4s var(--ease) .25s,transform 1.8s var(--ease) .25s}
+.lit .minipc{opacity:1;transform:none}
+.minipc .sweep{transform:skewX(-30deg) translateX(0)}
+.lit .minipc .sweep{animation:sweep 2.4s var(--ease) 1s forwards}
+@keyframes sweep{to{transform:skewX(-30deg) translateX(820px)}}
+.minipc .led{opacity:0}
+.lit .minipc .led{animation:flick 1s steps(1) 1.6s forwards}
+@media (prefers-reduced-motion:reduce){.hero h1,.minipc{opacity:1;transform:none;transition:none}.minipc .led{opacity:1;animation:none}}
+
+/* ---------- 2 · lo principal: autoplay gallery ---------- */
+.highlights{padding:140px 0 120px;background:linear-gradient(var(--noche),var(--noche2))}
+.hl-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:44px}
+.hl-head h2{font-size:clamp(40px,5vw,64px)}
+.gallery{position:relative}
+.slides{display:flex;gap:28px;transition:transform 1s var(--ease);padding-left:max(28px,calc((100vw - 1180px)/2 + 28px))}
+.slide{flex:0 0 min(1000px,84vw);border-radius:28px;overflow:hidden;background:var(--surface);border:1px solid rgba(255,181,71,.08);opacity:.35;transition:opacity .8s,box-shadow .8s,border-color .8s}
+.slide.on{opacity:1;border-color:rgba(255,181,71,.55);box-shadow:0 0 0 1px rgba(255,181,71,.35),0 0 60px rgba(255,122,26,.18)}
+.slide .pic{aspect-ratio:1920/1036;overflow:hidden}
+.slide .pic img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 6s linear}
+.slide.on .pic img{transform:scale(1)}
+.slide .txt{padding:26px 32px 30px;font-size:19px;color:var(--text2)}
+.slide .txt b{color:var(--luz);font-family:var(--fd);font-size:22px;display:block;margin-bottom:4px}
+.tabs{display:flex;justify-content:center;gap:10px;margin-top:34px;flex-wrap:wrap;align-items:center}
+.tabs button{position:relative;overflow:hidden;font:700 14px var(--fb);color:var(--text2);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;height:40px;padding:0 18px;cursor:pointer;transition:color .3s,border-color .3s}
+.tabs button[aria-selected=true]{color:var(--noche);border-color:var(--ambar);background:var(--ambar)}
+.tabs button .prog{position:absolute;left:0;bottom:0;height:3px;background:var(--brasa);width:0}
+.tabs .pp{width:40px;padding:0;display:grid;place-items:center}
+
+/* ---------- 3 · scrubbed statement ---------- */
+.statement{height:260vh;position:relative}
+.statement .stage{position:sticky;top:0;height:100vh;display:grid;place-items:center}
+.statement p{font:700 clamp(36px,5.6vw,80px)/1.12 var(--fd);letter-spacing:-.02em;max-width:1100px;margin:0;padding:0 28px;text-wrap:balance}
+.statement .w{color:var(--dim);transition:color .25s,text-shadow .25s}
+.statement .w.on{color:var(--luz);text-shadow:0 0 4px rgba(255,181,71,.7),0 0 26px rgba(255,122,26,.55)}
+.statement .w.on.a{color:var(--ambar)}
+
+/* ---------- 4 · cine en casa: frame grows to full-bleed ---------- */
+.cinema{position:relative}
+.cinema .intro{text-align:center;padding:120px 28px 60px}
+.cinema .intro h2{margin-bottom:18px}
+.cinema .intro .lede{margin:0 auto}
+.grow{height:220vh;position:relative}
+.grow .stage{position:sticky;top:0;height:100vh;overflow:hidden}
+.grow .media{position:absolute;inset:0;will-change:clip-path}
+.grow .media img{width:100%;height:100%;object-fit:cover}
+.grow .media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(18,12,8,.85))}
+.grow .over{position:absolute;left:0;right:0;bottom:9vh;text-align:center;opacity:0;z-index:2}
+.grow .over h3{font-size:clamp(28px,3vw,42px)}
+.grow .over p{margin:6px 0 0;color:var(--text2)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 28px;padding:110px 0 130px}
+@media (max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat .n{font:700 clamp(44px,5vw,72px)/1 var(--fd);letter-spacing:-.03em}
+.stat .l{margin-top:10px;font-size:16px;color:var(--text2)}
+
+/* ---------- 5 · luces ---------- */
+.lights{height:300vh;position:relative;background:var(--noche2)}
+.lights .stage{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-columns:1fr 1.25fr;align-items:center;gap:56px;padding:0 max(28px,calc((100vw - 1180px)/2 + 28px))}
+@media (max-width:900px){.lights .stage{grid-template-columns:1fr;gap:28px;align-content:center}}
+.lights h2{margin-bottom:18px}
+.room{position:relative;aspect-ratio:16/11;border-radius:28px;background:#0a0604;overflow:hidden;border:1px solid rgba(255,255,255,.04)}
+.room .wash{position:absolute;inset:0;transition:background 1.2s ease}
+.room .floor{position:absolute;left:0;right:0;bottom:0;height:26%;background:linear-gradient(180deg,rgba(0,0,0,.0),rgba(0,0,0,.65))}
+.room .screen{position:absolute;left:19%;right:19%;top:20%;aspect-ratio:16/9;border-radius:8px;overflow:hidden;box-shadow:0 0 0 5px #070504,0 30px 60px rgba(0,0,0,.6)}
+.room .glow{position:absolute;left:13%;right:13%;top:12%;aspect-ratio:16/9;border-radius:40px;filter:blur(46px);opacity:.95;transition:background 1.2s ease}
+.room .screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1s}
+.scene-dots{display:flex;gap:10px;margin-top:26px}
+.scene-dots span{height:4px;width:28px;border-radius:4px;background:var(--line);transition:background .4s,width .4s}
+.scene-dots span.on{background:var(--ambar);width:48px}
+.lights .note{margin-top:22px;font-size:15px;color:var(--text2);max-width:440px}
+
+/* ---------- 6 · mando ---------- */
+.remote-sec{padding:150px 0 140px;position:relative;overflow:hidden}
+.remote-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+@media (max-width:900px){.remote-grid{grid-template-columns:1fr}}
+.rail{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.poster{aspect-ratio:2/3;border-radius:12px;background:var(--surface);position:relative;transition:transform .35s var(--ease),box-shadow .35s;overflow:hidden}
+
+.poster.f{transform:scale(1.08);box-shadow:0 0 0 2px var(--luz),0 0 0 5px var(--ambar),0 0 34px rgba(255,122,26,.7)}
+.pad{width:min(340px,80%);margin:0 auto;display:block}
+.pad .k{transition:fill .2s,filter .2s;fill:#2a2019}
+.pad .k.on{fill:var(--ambar);filter:drop-shadow(0 0 10px rgba(255,122,26,.9))}
+.keys{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.key{font:700 13px var(--fb);padding:7px 12px;border:1px solid var(--line);border-radius:8px;color:var(--text2)}
+
+/* ---------- 7 · toda la casa (profiles) ---------- */
+.house{padding:40px 0 150px}
+.split{display:grid;grid-template-columns:1.2fr 1fr;gap:64px;align-items:center}
+@media (max-width:900px){.split{grid-template-columns:1fr}}
+.framed{border-radius:24px;overflow:hidden;border:1px solid rgba(255,181,71,.12);box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{font-size:14px;font-weight:700;padding:8px 14px;border-radius:999px;background:rgba(255,181,71,.08);color:var(--luz);border:1px solid rgba(255,181,71,.2)}
+
+/* ---------- 8 · primer arranque ---------- */
+.setup{padding:130px 0;background:linear-gradient(var(--noche),var(--noche2) 30%,var(--noche2))}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:56px}
+@media (max-width:820px){.steps{grid-template-columns:1fr}}
+.step{padding:32px 30px;border-radius:24px;background:var(--surface);border:1px solid var(--line);position:relative;overflow:hidden}
+.step .num{font:700 76px/1 var(--fd);color:transparent;-webkit-text-stroke:2px var(--dim);transition:all 1s var(--ease)}
+.step.in .num{-webkit-text-stroke:2px var(--ambar);text-shadow:0 0 18px rgba(255,122,26,.6)}
+.step h3{font-size:22px;margin:18px 0 8px}
+.step p{margin:0;color:var(--text2);font-size:16px}
+
+/* ---------- 9 · hoja de ruta: the tube draws itself ---------- */
+.road{padding:140px 0;position:relative}
+.timeline{position:relative;margin-top:70px;padding-left:70px}
+.timeline svg{position:absolute;left:18px;top:0;height:100%;width:24px;overflow:visible}
+.phase{position:relative;padding:0 0 64px}
+.phase::before{content:"";position:absolute;left:-58px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--noche);border:3px solid var(--dim);transition:all .5s}
+.phase.on::before{border-color:var(--ambar);background:var(--luz);box-shadow:0 0 20px var(--brasa)}
+.phase h3{font-size:clamp(26px,3vw,36px);color:var(--dim);transition:color .5s}
+.phase.on h3{color:var(--luz)}
+.phase .tag{display:inline-block;font:800 11px var(--fb);letter-spacing:.18em;text-transform:uppercase;color:var(--brasa);margin-bottom:8px}
+.phase ul{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.phase li{font-size:15px;padding:8px 14px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--line);color:var(--text2)}
+
+/* ---------- 10 · final ---------- */
+.final{min-height:100vh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden}
+.final .glow{position:absolute;inset:0;background:radial-gradient(45% 40% at 50% 45%,rgba(255,122,26,.18),transparent 70%)}
+.final .in-wrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:26px;padding:0 24px}
+.final h2{font-size:clamp(40px,6vw,80px)}
+
+/* faq + footer */
+.faq{padding:100px 0 80px;border-top:1px solid rgba(255,181,71,.07)}
+.faq h2{font-size:clamp(32px,4vw,48px);margin-bottom:30px}
+details{border-bottom:1px solid var(--line);padding:22px 0}
+summary{cursor:pointer;font:700 20px var(--fd);list-style:none;display:flex;justify-content:space-between;gap:16px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--text2);font-weight:400}
-details[open] summary::after{content:"–"}
-details p{margin:10px 0 0;color:#C4CBD9;font-size:16px;max-width:820px}
-/* footer */
-footer{padding:48px 0 60px;border-top:1px solid rgba(255,255,255,.05);font-size:14px;color:var(--text2)}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
-.foot nav{display:flex;flex-wrap:wrap;gap:18px}
-.foot nav a{text-decoration:none}.foot nav a:hover{color:var(--text)}
-.legal{margin-top:18px;max-width:900px;line-height:1.6}
-@media (prefers-reduced-motion:reduce){.room,.tv::before{animation:none}html{scroll-behavior:auto}}
+summary::after{content:"+";color:var(--ambar);font-weight:400;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:12px 0 0;color:var(--text2);font-size:16px;max-width:820px}
+footer{padding:44px 0 60px;border-top:1px solid rgba(255,181,71,.07);font-size:14px;color:var(--text2)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center}
+.foot nav{display:flex;flex-wrap:wrap;gap:18px}.foot a{text-decoration:none}.foot a:hover{color:var(--luz)}
+
+/* focus */
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--luz);outline-offset:3px;box-shadow:0 0 0 5px var(--ambar),0 0 22px var(--brasa);border-radius:999px}
+
+@media (prefers-reduced-motion:reduce){
+  .rv,.hero .fade-in{opacity:1;transform:none;transition:none}
+  .mark .core,.mark .line{stroke-dashoffset:0}.mark .halo,.mark .yvek{opacity:.85}
+  .scrollhint i{animation:none}
+}
 </style>
 </head>
 <body>
-<div class="room" aria-hidden="true"></div>
 
-<header>
-  <div class="wrap bar">
-    <a href="#" aria-label="Zyvek"><img src="assets/zyvek-horizontal-dark.svg" alt="Zyvek" width="150" height="34"></a>
-    <nav class="nav" aria-label="Principal">
-      <a class="opt" href="#funciones" data-i18n="nav_features">Funciones</a>
-      <a class="opt" href="#hoja-de-ruta" data-i18n="nav_roadmap">Hoja de ruta</a>
-      <a class="opt" href="#preguntas" data-i18n="nav_faq">Preguntas</a>
-      <div class="lang" role="group" aria-label="Idioma / Language">
-        <button type="button" data-lang="es" aria-pressed="true">ES</button>
-        <button type="button" data-lang="en" aria-pressed="false">EN</button>
-      </div>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a href="#" aria-label="Zyvek, inicio">
+      <svg class="logo" viewBox="40 40 672 200" aria-hidden="true"><path fill="#FFB547" d="M58,69 L244.67,69 A11,11 0 0 0 244.67,47 L58,47 A11,11 0 0 0 58,69 Z M237.51,49.65 L50.84,209.65 A11,11 0 0 0 65.16,226.35 L251.83,66.35 A11,11 0 0 0 237.51,49.65 Z M58,229 L244.67,229 A11,11 0 0 0 244.67,207 L58,207 A11,11 0 0 0 58,229 Z"/><path fill="#FFFFFF" d="M283.89,121.63 L324.89,175.63 A6,6 0 0 0 334.45,168.37 L293.45,114.37 A6,6 0 0 0 283.89,121.63 Z M334.45,175.630 L375.45,121.63 A6,6 0 0 0 365.89,114.37 L324.89,168.37 A6,6 0 0 0 334.45,175.63 Z M323.67,172 L323.67,218 A6,6 0 0 0 335.67,218 L335.67,172 A6,6 0 0 0 323.67,172 Z M399.13,120.32 L441.13,220.32 A6,6 0 0 0 452.2,215.68 L410.2,115.68 A6,6 0 0 0 399.13,120.32 Z M452.2,220.32 L494.2,120.32 A6,6 0 0 0 483.13,115.68 L441.13,215.68 A6,6 0 0 0 452.2,220.32 Z M590.67,112 L522.67,112 A6,6 0 0 0 522.67,124 L590.67,124 A6,6 0 0 0 590.67,112 Z M516.67,118 L516.67,218 A6,6 0 0 0 528.67,218 L528.67,118 A6,6 0 0 0 516.67,118 Z M522.67,224 L590.67,224 A6,6 0 0 0 590.67,212 L522.67,212 A6,6 0 0 0 522.67,224 Z M522.67,174 L582.67,174 A6,6 0 0 0 582.67,162 L522.67,162 A6,6 0 0 0 522.67,174 Z M618.67,118 L618.67,218 A6,6 0 0 0 630.67,218 L630.67,118 A6,6 0 0 0 618.67,118 Z M686.42,113.76 L626.42,173.76 A6,6 0 0 0 634.91,182.24 L694.91,122.24 A6,6 0 0 0 686.42,113.76 Z M645.83,161.55 L689.83,221.55 A6,6 0 0 0 699.51,214.45 L655.51,154.45 A6,6 0 0 0 645.83,161.55 Z"/></svg>
+    </a>
+    <nav aria-label="Principal">
+      <a class="opt" href="#principal" data-i18n="k0">Lo principal</a>
+      <a class="opt" href="#cine" data-i18n="k1">Cine</a>
+      <a class="opt" href="#luces" data-i18n="k2">Luces</a>
+      <a class="opt" href="#ruta" data-i18n="k3">Hoja de ruta</a>
+      <a class="pill" href="#descargar" data-i18n="k4">Descargar</a>
+      <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
     </nav>
   </div>
 </header>
 
 <main>
-  <div class="wrap hero">
-    <svg class="iso" viewBox="7.5 7.5 85 85" role="img" aria-label="Zyvek"><defs><linearGradient id="zg" gradientUnits="userSpaceOnUse" x1="15" y1="15" x2="85" y2="85"><stop offset="0" stop-color="#5B9BFF"/><stop offset="1" stop-color="#9B5CFF"/></linearGradient></defs><g fill="none" stroke="url(#zg)"><path d="M12 62 V38 A26 26 0 0 1 38 12 H62 M88 38 V62 A26 26 0 0 1 62 88 H38" stroke-width="9"/><path d="M33 33 H67 L33 67 H67" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
-    <span class="badge"><i></i><span data-i18n="badge">Beta · gratis para Windows</span></span>
-    <h1 data-i18n="h1">Tu centro multimedia, pensado para la tele</h1>
-    <p class="lead" data-i18n="lead">Zyvek reproduce tus bibliotecas de Plex en 4K HDR con su propio reproductor, te prepara un Inicio a tu medida y hace que tus luces Philips Hue sigan la imagen. Todo con el mando, desde el sofá.</p>
-    <div class="ctas">
-      <a class="btn primary" href="https://github.com/nexaproject-repository/zyvek/releases/latest" rel="noopener" data-i18n="cta_download">Descargar para Windows</a>
-      <a class="btn" href="#funciones" data-i18n="cta_more">Qué hace Zyvek</a>
-      <a class="btn" href="https://news.zyvek.app/es" rel="noopener" id="cta-notify" data-i18n="cta_notify">Avísame de las novedades</a>
+<!-- 1 · HERO -->
+<section class="hero" id="hero">
+  <div class="stage">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="copy" id="heroCopy">
+      <h1 class="fade-in t1" data-i18n="k5">Tu PC, convertido en el <em>cine</em> de tu tele.</h1>
+      <svg class="minipc" viewBox="60 50 480 270" role="img" aria-label="Un mini PC compacto de aluminio oscuro">
+<defs>
+ <linearGradient id="mTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b3632"/><stop offset=".45" stop-color="#24201d"/><stop offset="1" stop-color="#151210"/></linearGradient>
+ <linearGradient id="mSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2522"/><stop offset=".55" stop-color="#171412"/><stop offset="1" stop-color="#3a2416"/></linearGradient>
+ <linearGradient id="mSideH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".18" stop-color="#000" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset=".82" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient>
+ <linearGradient id="mRim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6d625a" stop-opacity=".2"/><stop offset=".5" stop-color="#b8a894" stop-opacity=".9"/><stop offset="1" stop-color="#6d625a" stop-opacity=".2"/></linearGradient>
+ <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#FFF4D6" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <radialGradient id="warm" cx=".5" cy="1" r=".8"><stop offset="0" stop-color="#FF7A1A" stop-opacity=".22"/><stop offset="1" stop-color="#FF7A1A" stop-opacity="0"/></radialGradient>
+ <clipPath id="topClip"><rect x="100" y="0" width="400" height="400" rx="64" transform="translate(0,100) scale(1,.22)"/></clipPath>
+ <filter id="mBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+ <filter id="mLed" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="4"/></filter>
+</defs>
+<!-- floor glow + contact shadow -->
+<ellipse cx="300" cy="288" rx="220" ry="14" fill="#FF7A1A" opacity=".18" filter="url(#mBlur)"/>
+<ellipse cx="300" cy="284" rx="200" ry="10" fill="#000" opacity=".9" filter="url(#mBlur)"/>
+<!-- body -->
+<path d="M100 144 L100 252 Q100 280 164 280 L436 280 Q500 280 500 252 L500 144 Z" fill="url(#mSide)"/>
+<path d="M100 144 L100 252 Q100 280 164 280 L436 280 Q500 280 500 252 L500 144 Z" fill="url(#mSideH)"/>
+<path d="M140 281 Q300 290 460 281" stroke="#060403" stroke-width="5" fill="none" stroke-linecap="round"/>
+<!-- top face -->
+<rect x="100" y="0" width="400" height="400" rx="64" transform="translate(0,100) scale(1,.22)" fill="url(#mTop)"/>
+<g clip-path="url(#topClip)"><rect class="sweep" x="-60" y="100" width="160" height="88" fill="url(#sweep)"/><rect x="100" y="100" width="400" height="88" fill="url(#warm)" opacity=".6"/></g>
+<!-- chamfer highlight on front edge -->
+<path d="M101 176 Q104 188 164 188 L436 188 Q496 188 499 176" fill="none" stroke="url(#mRim)" stroke-width="2.2"/>
+
+<!-- front ports -->
+<g transform="translate(0,-24)">
+ <rect x="208" y="254" width="22" height="8" rx="4" fill="#070504" stroke="#3a322d" stroke-width="1"/>
+ <rect x="240" y="254" width="22" height="8" rx="4" fill="#070504" stroke="#3a322d" stroke-width="1"/>
+ <rect x="274" y="252" width="30" height="12" rx="2" fill="#070504" stroke="#3a322d" stroke-width="1"/><rect x="279" y="255" width="20" height="3" fill="#2b2420"/>
+ <circle cx="320" cy="258" r="5" fill="#070504" stroke="#3a322d" stroke-width="1"/>
+ <g class="led"><circle cx="384" cy="258" r="7" fill="#FF7A1A" filter="url(#mLed)" opacity=".9"/><circle cx="384" cy="258" r="2.6" fill="#FFF4D6"/></g>
+</g>
+</svg>
+      <div class="ctas fade-in t2">
+        <a class="btn primary" href="#descargar" data-i18n="k6">Descargar para Windows</a>
+        <a class="btn" href="#principal" data-i18n="k7">Ver qué hace</a>
+      </div>
+      <p class="small fade-in t3" data-i18n="k8">Beta gratuita · Windows 10 y 11 · Plex</p>
     </div>
-    <p class="small" data-i18n="download_hint">Versión beta. Es un zip: descomprímelo en una carpeta y abre Zyvek.exe. La descarga no está firmada, así que Windows puede mostrar el aviso «editor desconocido» de SmartScreen.</p>
+    <div class="tvwrap" id="tvwrap" aria-hidden="true">
+      <div class="tv" id="tv">
+        <div class="ambient" id="ambient"></div>
+        <video class="scr-off" id="scrOff" src="assets/web/carga.mp4" poster="assets/web/carga-negro.jpg" muted playsinline preload="auto"></video>
+        <img class="scr-on" id="scrOn" src="assets/web/inicio.jpg" alt="">
+      </div>
+    </div>
+    <div class="caption" id="heroCap"><h2 data-i18n="k9">Enciende la tele. Ya está.</h2><p data-i18n="k10">Zyvek arranca a pantalla completa y se maneja solo con el mando.</p></div>
+    
   </div>
+</section>
 
-  <section id="funciones">
-    <div class="wrap">
-      <p class="eyebrow" data-i18n="f_eyebrow">Funciones</p>
-      <h2 data-i18n="f_h2">Todo lo que ves en casa, en un solo sitio</h2>
-      <p class="sub" data-i18n="f_sub">Zyvek convierte el PC del salón en un centro multimedia de verdad. Sin pantallas de ordenador, sin ratón y sin saltar de una app a otra.</p>
-      <div class="grid">
-        <div class="card"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5l13 7.5-13 7.5z"/></svg></span><h3 data-i18n="c1_t">Reproductor propio 4K HDR</h3><p data-i18n="c1_p">Reproduce tus bibliotecas de Plex sin pasar por otra app: HDR10, Dolby Vision convertido, ajuste automático de la frecuencia de la tele y audio Dolby Atmos o DTS-HD hacia tu barra de sonido.</p></div>
-        <div class="card"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="8" height="6" rx="2"/><rect x="13" y="14" width="8" height="6" rx="2"/></svg></span><h3 data-i18n="c2_t">Un Inicio a tu medida</h3><p data-i18n="c2_p">Secciones como Seguir viendo, Añadidas recientemente o el Top 10 de Netflix, con pósters o viñetas, y un menú con solo lo que tú usas.</p></div>
-        <div class="card"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5"/></svg></span><h3 data-i18n="c3_t">Perfiles para toda la casa</h3><p data-i18n="c3_p">Hasta 8 perfiles, cada uno con su lista, lo que lleva visto y sus preferencias. PIN opcional y perfiles de Plex Home importados en un paso.</p></div>
-        <div class="card"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><h3 data-i18n="c4_t">Busca y te avisamos</h3><p data-i18n="c4_p">Busca en tus bibliotecas, por actores y directores, y también lo que aún no tienes. Añádelo a tu lista y Zyvek te avisa cuando llegue.</p></div>
-        <div class="card"><span class="ic" style="color:#F5C451;background:rgba(245,196,81,.12)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg></span><h3 data-i18n="c5_t">Luces que siguen la imagen</h3><p data-i18n="c5_p">Philips Hue Sync integrado: tu área de entretenimiento se tiñe con los colores de lo que estás viendo, y en los menús elige tú: apagado, color fijo o sincronizado.</p></div>
-        <div class="card"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="5"/><circle cx="12" cy="8" r="2"/><path d="M12 14v3"/></svg></span><h3 data-i18n="c6_t">Hecho para el mando</h3><p data-i18n="c6_p">Flechas, OK y Atrás para todo. Teclado en pantalla y la opción de escribir desde el móvil con un código QR. El tamaño de la interfaz se ajusta a tu tele.</p></div>
+<!-- 2 · LO PRINCIPAL -->
+<section class="highlights" id="principal">
+  <div class="wrap hl-head">
+    <h2 class="rv" data-i18n="k11">Lo principal.</h2>
+    <a class="btn rv d1" href="#cine" data-i18n="k12">Ver más de cerca</a>
+  </div>
+  <div class="gallery" id="gallery">
+    <div class="slides" id="slides">
+      <article class="slide"><div class="pic"><img src="assets/web/reproductor.jpg" alt="Reproductor de Zyvek"></div><div class="txt" data-i18n="k13"><b>Su propio reproductor 4K HDR.</b>Tus bibliotecas de Plex sin pasar por otra app, con Dolby Atmos y DTS-HD hacia tu barra de sonido.</div></article>
+      <article class="slide"><div class="pic"><img src="assets/web/inicio.jpg" alt="Inicio de Zyvek"></div><div class="txt" data-i18n="k14"><b>Un Inicio a tu medida.</b>Seguir viendo, lo último añadido, el Top 10 de Netflix… cada fila en horizontal o en vertical.</div></article>
+      <article class="slide"><div class="pic"><img src="assets/web/filas.jpg" alt="Explorar películas"></div><div class="txt" data-i18n="k15"><b>Toda tu biblioteca, a mano.</b>Explora, filtra y ordena tus películas y series con las flechas del mando.</div></article>
+      <article class="slide"><div class="pic"><img src="assets/web/ficha.jpg" alt="Ficha de película"></div><div class="txt" data-i18n="k16"><b>Fichas que dan ganas de verlas.</b>Fondo a pantalla completa, reparto, extras y el audio y los subtítulos a mano.</div></article>
+      <article class="slide"><div class="pic"><img src="assets/web/perfiles.jpg" alt="Perfiles"></div><div class="txt" data-i18n="k17"><b>Perfiles para toda la casa.</b>Hasta 8, cada uno con sus listas, lo que lleva visto y su avatar de neón.</div></article>
+      <article class="slide"><div class="pic"><img src="assets/web/luces.jpg" alt="Luces Hue"></div><div class="txt" data-i18n="k18"><b>Luces que siguen la imagen.</b>Philips Hue integrado: la sala se tiñe del color de lo que estás viendo.</div></article>
+      <article class="slide"><div class="pic"><img src="assets/web/menu.jpg" alt="Menú lateral"></div><div class="txt" data-i18n="k19"><b>Hecho para el mando.</b>Flechas, OK y Atrás. El menú se enciende cuando lo necesitas y se apaga cuando no.</div></article>
+    </div>
+    <div class="tabs" role="tablist" id="tabs">
+      <button class="pp" id="pp" aria-label="Pausar">❚❚</button>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · STATEMENT -->
+<section class="statement" id="statement" aria-label="Sin ratón, sin ventanas">
+  <div class="stage"><p id="stmt">Sin ratón. Sin ventanas. Sin saltar de una app a otra. Solo el *mando, el *sofá y lo que te apetezca *ver.</p></div>
+</section>
+
+<!-- 4 · CINE -->
+<section class="cinema" id="cine">
+  <div class="intro">
+    <p class="eyebrow rv" data-i18n="k20">Reproductor</p>
+    <h2 class="big rv d1" data-i18n="k21">Cine en casa.<br>Del de verdad.</h2>
+    <p class="lede rv d2" data-i18n="k22">Zyvek reproduce con su propio motor: <b>HDR10</b>, Dolby Vision convertido, ajuste automático de la frecuencia de la tele y sonido envolvente sin recortes.</p>
+  </div>
+  <div class="grow" id="grow">
+    <div class="stage">
+      <div class="media" id="growMedia"><img src="assets/web/cine.jpg" alt="Reproduciendo una película en Zyvek"></div>
+      <div class="over" id="growOver"><h3 data-i18n="k23">Pantalla completa. Sin nada encima.</h3><p data-i18n="k24">Los controles aparecen al tocar el mando y se van solos.</p></div>
+    </div>
+  </div>
+  <div class="wrap stats">
+    <div class="stat rv"><div class="n neon-text">4K HDR</div><div class="l" data-i18n="k25">HDR10 y Dolby Vision convertido</div></div>
+    <div class="stat rv d1"><div class="n neon-text"><span data-count="7.1">0</span></div><div class="l" data-i18n="k26">canales con Dolby Atmos y DTS-HD por passthrough</div></div>
+    <div class="stat rv d2"><div class="n neon-text"><span data-count="8">0</span></div><div class="l" data-i18n="k27">perfiles, cada uno con su Inicio y sus listas</div></div>
+    <div class="stat rv d3"><div class="n neon-text"><span data-count="0">0</span> €</div><div class="l" data-i18n="k28">sin anuncios ni suscripciones</div></div>
+  </div>
+</section>
+
+<!-- 5 · LUCES -->
+<section class="lights" id="luces">
+  <div class="stage">
+    <div>
+      <p class="eyebrow">Philips Hue</p>
+      <h2 class="big" data-i18n="k29">Enciende<br>la sala.</h2>
+      <p class="lede" data-i18n="k30">Zyvek toma el color directamente de la película, sin capturar la pantalla, y se lo manda a tus luces en tiempo real.</p>
+      <div class="scene-dots" id="sceneDots"><span></span><span></span><span></span></div>
+      <p class="note" id="sceneNote">Bajo el agua, todo azul.</p>
+    </div>
+    <div class="room" id="room" aria-hidden="true">
+      <div class="wash" id="wash"></div>
+      <div class="floor"></div>
+      <div class="glow" id="glow"></div>
+      <div class="screen" id="roomScreen"><img src="assets/web/sala-mareas.jpg" alt=""><img src="assets/web/sala-futbol.jpg" alt="" style="opacity:0"><img src="assets/web/sala-verano.jpg" alt="" style="opacity:0"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · MANDO -->
+<section class="remote-sec">
+  <div class="wrap remote-grid">
+    <div>
+      <p class="eyebrow rv" data-i18n="k31">Hecho para el mando</p>
+      <h2 class="big rv d1" data-i18n="k32">Cuatro flechas.<br>Un OK.</h2>
+      <p class="lede rv d2" data-i18n="k33">Todo Zyvek se recorre con las flechas. Lo que tienes seleccionado <b>se enciende como un tubo de neón</b>, para que lo veas desde el otro lado del salón.</p>
+      <div class="rail rv d3" id="rail">
+        <div class="poster" style="background:url(assets/web/poster-ultima.jpg) center/cover"></div>
+        <div class="poster" style="background:url(assets/web/poster-orbita.jpg) center/cover"></div>
+        <div class="poster" style="background:url(assets/web/poster-sal.jpg) center/cover"></div>
+        <div class="poster" style="background:url(assets/web/poster-faro.jpg) center/cover"></div>
       </div>
+      <div class="keys rv d4"><span class="key" data-i18n="k34">Teclado en pantalla</span><span class="key" data-i18n="k35">Escribe desde el móvil</span><span class="key" data-i18n="k36">Botón de menú configurable</span></div>
     </div>
-  </section>
+    <svg class="pad" id="pad" viewBox="0 0 300 420" aria-hidden="true">
+      <rect x="40" y="10" width="220" height="400" rx="110" fill="#17110c" stroke="#3A2E24" stroke-width="2"/>
+      <circle cx="150" cy="150" r="88" fill="#0f0a07" stroke="#3A2E24"/>
+      <path class="k" data-k="up" d="M150 74 l22 26 h-44z"/>
+      <path class="k" data-k="right" d="M226 150 l-26 22 v-44z"/>
+      <path class="k" data-k="down" d="M150 226 l22 -26 h-44z"/>
+      <path class="k" data-k="left" d="M74 150 l26 22 v-44z"/>
+      <circle class="k" data-k="ok" cx="150" cy="150" r="38"/>
+      <text x="150" y="157" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="20" fill="#120C08" pointer-events="none">OK</text>
+      <circle cx="100" cy="290" r="22" fill="#2a2019"/><path d="M106 282 l-12 8 l12 8" stroke="#B8A894" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="200" cy="290" r="22" fill="#2a2019"/><path d="M191 284h18M191 290h18M191 296h18" stroke="#B8A894" stroke-width="3" stroke-linecap="round"/>
+      <path d="M118 360 L182 360 L118 384 L182 384" class="tube" stroke="#FFB547" stroke-width="5" opacity=".5"/>
+    </svg>
+  </div>
+</section>
 
-  <section>
-    <div class="wrap lights">
-      <div>
-        <p class="eyebrow" data-i18n="l_eyebrow">Philips Hue</p>
-        <h2 data-i18n="l_h2">Enciende la sala</h2>
-        <p class="sub" style="margin-bottom:18px" data-i18n="l_p1">Zyvek toma los colores directamente de su reproductor, sin capturar la pantalla, y los envía a tu área de entretenimiento de Hue en tiempo real.</p>
-        <p class="sub" style="margin:0" data-i18n="l_p2">Respeta las recomendaciones de Philips sobre cambios rápidos de brillo, y puedes elegir la intensidad y el brillo máximo.</p>
-      </div>
-      <div class="tv" aria-hidden="true"><div class="scr"><svg viewBox="7.5 7.5 85 85"><g fill="none" stroke="#fff" stroke-opacity=".9"><path d="M12 62 V38 A26 26 0 0 1 38 12 H62 M88 38 V62 A26 26 0 0 1 62 88 H38" stroke-width="9"/><path d="M33 33 H67 L33 67 H67" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div></div>
+<!-- 7 · TODA LA CASA -->
+<section class="house">
+  <div class="wrap split">
+    <div class="framed rv"><img src="assets/web/perfiles.jpg" alt="Pantalla ¿Quién va a ver?"></div>
+    <div>
+      <p class="eyebrow rv" data-i18n="k37">Para toda la casa</p>
+      <h2 class="big rv d1" data-i18n="k38">¿Quién<br>va a ver?</h2>
+      <p class="lede rv d2" data-i18n="k39">Cada uno con su Inicio, sus listas y lo que lleva visto. Un PIN si hace falta, y los perfiles de Plex Home importados en un paso.</p>
+      <div class="chips rv d3"><span class="chip" data-i18n="k40">Hasta 8 perfiles</span><span class="chip" data-i18n="k41">Avatares de neón</span><span class="chip" data-i18n="k42">PIN opcional</span><span class="chip" data-i18n="k43">Busca y te avisamos</span></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section>
-    <div class="wrap">
-      <p class="eyebrow" data-i18n="s_eyebrow">Primer arranque</p>
-      <h2 data-i18n="s_h2">Listo en unos minutos</h2>
-      <p class="sub" data-i18n="s_sub">Zyvek solo te pregunta por lo que vas a usar.</p>
-      <div class="steps">
-        <div class="step"><b data-i18n="st1_t">1 · Marca lo que tienes</b><span data-i18n="st1_p">Plex, Philips Hue… Lo demás se añade cuando quieras.</span></div>
-        <div class="step"><b data-i18n="st2_t">2 · Vincula Plex con un código</b><span data-i18n="st2_p">Escanea el QR con el móvil o entra en plex.tv/link. Tu contraseña nunca pasa por Zyvek.</span></div>
-        <div class="step"><b data-i18n="st3_t">3 · Elige bibliotecas y perfil</b><span data-i18n="st3_p">Zyvek prueba tus servidores, sugiere categorías y crea tu perfil.</span></div>
-      </div>
+<!-- 8 · PRIMER ARRANQUE -->
+<section class="setup">
+  <div class="wrap">
+    <p class="eyebrow rv" data-i18n="k44">Primer arranque</p>
+    <h2 class="big rv d1" data-i18n="k45">Listo en un par<br>de minutos.</h2>
+    <div class="steps">
+      <div class="step rv"><div class="num">1</div><h3 data-i18n="k46">Dile qué tienes</h3><p data-i18n="k47">Tu servidor Plex. Una pregunta por pantalla.</p></div>
+      <div class="step rv d1"><div class="num">2</div><h3 data-i18n="k48">Vincula Plex con un código</h3><p data-i18n="k49">Escanea el QR con el móvil. Tu contraseña nunca pasa por Zyvek.</p></div>
+      <div class="step rv d2"><div class="num">3</div><h3 data-i18n="k50">Crea tu perfil</h3><p data-i18n="k51">Nombre, avatar y a ver algo. Lo demás, cuando quieras.</p></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="hoja-de-ruta">
-    <div class="wrap">
-      <p class="eyebrow" data-i18n="r_eyebrow">Hoja de ruta</p>
-      <h2 data-i18n="r_h2">Hacia dónde va Zyvek</h2>
-      <p class="sub" data-i18n="r_sub">Por fases, sin fechas cerradas. Cada fase se construye sobre la anterior.</p>
-      <div class="road">
-        <div class="col"><h3><i style="background:var(--accent)"></i><span data-i18n="r1_t">Primera versión</span></h3><ul><li data-i18n="r1_a">Plex con reproductor propio 4K HDR</li><li data-i18n="r1_b">Inicio, menú y perfiles</li><li data-i18n="r1_c">Búsqueda, lista y notificaciones</li><li data-i18n="r1_d">Philips Hue Sync</li><li data-i18n="r1_e">Top 10 de Netflix y catálogo de plataformas</li></ul></div>
-        <div class="col"><h3><i style="background:var(--violet)"></i><span data-i18n="r2_t">Después</span></h3><ul><li data-i18n="r2_a">Bibliotecas locales: discos y carpetas del PC</li><li data-i18n="r2_b">Jellyfin</li><li data-i18n="r2_c">Simkl para lo que has visto</li><li data-i18n="r2_d">Home Assistant: control por voz y automatizaciones</li></ul></div>
-        <div class="col"><h3><i style="background:var(--lilac)"></i><span data-i18n="r3_t">Más adelante</span></h3><ul><li data-i18n="r3_a">Emby</li><li data-i18n="r3_b">Perfil infantil</li><li data-i18n="r3_c">Saltar intro y créditos</li></ul></div>
-      </div>
+<!-- 9 · HOJA DE RUTA -->
+<section class="road" id="ruta">
+  <div class="wrap">
+    <p class="eyebrow rv" data-i18n="k3">Hoja de ruta</p>
+    <h2 class="big rv d1" data-i18n="k52">Hacia dónde va.</h2>
+    <div class="timeline" id="timeline">
+      <svg preserveAspectRatio="none" viewBox="0 0 24 100" aria-hidden="true">
+        <line x1="12" y1="0" x2="12" y2="100" stroke="#3A2E24" stroke-width="4" vector-effect="non-scaling-stroke"/>
+        <line id="tl" x1="12" y1="0" x2="12" y2="100" stroke="#FFB547" stroke-width="4" vector-effect="non-scaling-stroke" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" style="filter:drop-shadow(0 0 6px #FF7A1A)"/>
+      </svg>
+      <div class="phase"><span class="tag" data-i18n="k53">Ahora · beta</span><h3 data-i18n="k54">Primera versión</h3><ul><li data-i18n="k55">Plex con reproductor 4K HDR</li><li data-i18n="k56">Inicio, menú y perfiles</li><li data-i18n="k57">Búsqueda, listas y avisos</li><li>Philips Hue</li><li data-i18n="k58">Top 10 de Netflix</li><li data-i18n="k59">Saltar la intro y siguiente episodio</li></ul></div>
+      <div class="phase"><span class="tag" data-i18n="k60">Después</span><h3 data-i18n="k61">Más orígenes</h3><ul><li data-i18n="k62">Carpetas de este PC y de la red</li><li>Jellyfin</li><li>Simkl</li><li>Home Assistant</li></ul></div>
+      <div class="phase"><span class="tag" data-i18n="k63">Más adelante</span><h3 data-i18n="k64">Más para la casa</h3><ul><li>Emby</li><li data-i18n="k65">Perfil infantil</li></ul></div>
+      <div class="phase"><span class="tag" data-i18n="k66">Próximamente</span><h3 data-i18n="k67">Juegos</h3><ul><li data-i18n="k68">Tu biblioteca de juegos, en la misma tele y con el mismo mando</li></ul></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="preguntas">
-    <div class="wrap">
-      <p class="eyebrow" data-i18n="q_eyebrow">Preguntas</p>
-      <h2 data-i18n="q_h2">Preguntas frecuentes</h2>
-      <details><summary data-i18n="q1">¿Es gratis?</summary><p data-i18n="a1">Sí. Zyvek es gratuito para uso personal, sin anuncios ni suscripciones. Su código no es público.</p></details>
-      <details><summary data-i18n="q2">¿Qué necesito?</summary><p data-i18n="a2">Un PC con Windows 10 u 11 de 64 bits conectado a la tele y una cuenta de Plex con un servidor. Para ver contenido HDR, una pantalla compatible con HDR. Los requisitos definitivos se publicarán con la primera versión.</p></details>
-      <details><summary data-i18n="q3">¿Necesito Plex Pass?</summary><p data-i18n="a3">No para ver tu propio servidor en casa. Plex exige Plex Pass o Remote Watch Pass para ver servidores fuera de casa desde apps de terceros, por ejemplo una biblioteca que te comparte un amigo. Zyvek te lo explica cuando ocurre.</p></details>
-      <details><summary data-i18n="q4">¿Y mis datos?</summary><p data-i18n="a4">Zyvek no tiene cuentas propias ni servidores: tus perfiles, tu lista y tus ajustes se guardan en tu equipo. Solo se conecta a los servicios que tú eliges, como Plex, TMDB o tu puente Hue.</p></details>
-      <details><summary data-i18n="q5">¿Cómo lo instalo?</summary><p data-i18n="a5">Pulsa «Descargar para Windows» y baja el zip de la última versión. Descomprímelo en una carpeta y abre Zyvek.exe. Es una beta sin firmar: si Windows muestra el aviso «editor desconocido» de SmartScreen, pulsa «Más información» y «Ejecutar de todas formas». Después Zyvek se actualiza solo.</p></details>
-      <details><summary data-i18n="q6">¿Cómo informo de un fallo o propongo una idea?</summary><p data-i18n="a6">En «Fallos e ideas», al pie de esta página (necesitas una cuenta gratuita de GitHub), o escribiendo a info@zyvek.app. Si es un problema de seguridad, escribe a info@zyvek.app y no lo publiques.</p></details>
-    </div>
-  </section>
+<!-- 10 · FINAL -->
+<section class="final" id="descargar">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="in-wrap">
+    <svg viewBox="0 0 256 256" width="140" height="140" aria-hidden="true" class="rv" id="finalZ"><defs><filter id="g2" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="13.6"/></filter></defs><path class="tube" d="M51.84,62.72 L204.16,62.72 L51.84,193.28 L204.16,193.28" stroke="#FF7A1A" stroke-width="38" filter="url(#g2)" opacity=".85"/><path class="tube" d="M51.84,62.72 L204.16,62.72 L51.84,193.28 L204.16,193.28" stroke="#FFB547" stroke-width="17.7"/><path class="tube" d="M51.84,62.72 L204.16,62.72 L51.84,193.28 L204.16,193.28" stroke="#FFF4D6" stroke-width="6.7"/></svg>
+    <h2 class="rv d1" data-i18n="k69">Esta noche, cine.</h2>
+    <p class="lede rv d2" style="text-align:center" data-i18n="k70">Gratis, sin cuentas y sin anuncios. Descomprime, abre Zyvek.exe y coge el mando.</p>
+    <div class="ctas rv d3" style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center"><a class="btn primary" href="https://github.com/nexaproject-repository/zyvek/releases/latest" rel="noopener" data-i18n="k6">Descargar para Windows</a><a class="btn" id="cta-notify" href="https://news.zyvek.app/es" rel="noopener" data-i18n="k71">Avísame de las novedades</a></div>
+    <p class="small rv d4" data-i18n="k72">Beta sin firmar: es un zip, descomprímelo y abre Zyvek.exe. Windows puede mostrar el aviso «editor desconocido» de SmartScreen.</p>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <h2 data-i18n="k73">Preguntas.</h2>
+    <details><summary data-i18n="k74">¿Es gratis?</summary><p data-i18n="k75">Sí. Zyvek es gratuito para uso personal, sin anuncios ni suscripciones.</p></details>
+    <details><summary data-i18n="k76">¿Qué necesito?</summary><p data-i18n="k77">Un PC con Windows 10 u 11 de 64 bits conectado a la tele y un servidor Plex. Para HDR, una pantalla compatible.</p></details>
+    <details><summary data-i18n="k78">¿Necesito Plex Pass?</summary><p data-i18n="k79">No para ver tu propio servidor en casa.</p></details>
+    <details><summary data-i18n="k80">¿Y mis datos?</summary><p data-i18n="k81">Zyvek no tiene cuentas ni servidores propios: tus perfiles, tu lista y tus ajustes se guardan en tu equipo. Solo se conecta a los servicios que eliges, como Plex, TMDB o tu puente Hue.</p></details>
+    <details><summary data-i18n="k82">¿Cómo lo instalo?</summary><p data-i18n="k83">Pulsa «Descargar para Windows» y baja el zip de la última versión. Descomprímelo en una carpeta y abre Zyvek.exe. Es una beta sin firmar: si Windows muestra el aviso «editor desconocido» de SmartScreen, pulsa «Más información» y «Ejecutar de todas formas». Después Zyvek se actualiza solo.</p></details>
+    <details><summary data-i18n="k84">¿Cómo informo de un fallo o propongo una idea?</summary><p data-i18n="k85">En «Fallos e ideas», al pie de esta página (necesitas una cuenta gratuita de GitHub), o escribiendo a info@zyvek.app. Si es un problema de seguridad, escribe a info@zyvek.app y no lo publiques.</p></details>
+  </div>
+</section>
 </main>
 
 <footer>
   <div class="wrap">
     <div class="foot">
-      <img src="assets/zyvek-horizontal-dark.svg" alt="Zyvek" width="120" height="27" style="height:27px;width:auto">
-      <nav aria-label="Enlaces">
-        <a href="https://github.com/nexaproject-repository/zyvek">GitHub</a>
-        <a href="https://github.com/nexaproject-repository/zyvek/blob/main/docs/user-guide/README.md" data-i18n="l_guide">Guía de uso</a>
-        <a href="https://github.com/nexaproject-repository/zyvek/issues/new/choose" data-i18n="l_issues">Fallos e ideas</a>
-        <a href="https://github.com/nexaproject-repository/zyvek/blob/main/LICENSE" data-i18n="l_license">Licencia</a>
-        <a href="https://github.com/nexaproject-repository/zyvek/blob/main/THIRD_PARTY_NOTICES.md" data-i18n="l_notices">Avisos de terceros</a>
-        <a href="https://github.com/nexaproject-repository/zyvek/blob/main/SECURITY.md" data-i18n="l_security">Seguridad</a>
-        <a href="/privacy/" data-i18n="l_privacy">Privacidad</a>
-      </nav>
+    <svg viewBox="40 40 220 200" height="26" aria-label="Zyvek" role="img"><path fill="#FFB547" d="M58,69 L244.67,69 A11,11 0 0 0 244.67,47 L58,47 A11,11 0 0 0 58,69 Z M237.51,49.65 L50.84,209.65 A11,11 0 0 0 65.16,226.35 L251.83,66.35 A11,11 0 0 0 237.51,49.65 Z M58,229 L244.67,229 A11,11 0 0 0 244.67,207 L58,207 A11,11 0 0 0 58,229 Z"/></svg>
+    <nav aria-label="Enlaces"><a href="https://github.com/nexaproject-repository/zyvek">GitHub</a><a href="https://github.com/nexaproject-repository/zyvek/blob/main/docs/user-guide/README.md" data-i18n="k86">Guía de uso</a><a href="https://github.com/nexaproject-repository/zyvek/issues/new/choose" data-i18n="k87">Fallos e ideas</a><a href="https://github.com/nexaproject-repository/zyvek/blob/main/LICENSE" data-i18n="k88">Licencia</a><a href="https://github.com/nexaproject-repository/zyvek/blob/main/THIRD_PARTY_NOTICES.md" data-i18n="k89">Avisos de terceros</a><a href="https://github.com/nexaproject-repository/zyvek/blob/main/SECURITY.md" data-i18n="k90">Seguridad</a><a href="/privacy/" data-i18n="k91">Privacidad</a></nav>
     </div>
-    <p class="legal" data-i18n="legal">Este producto usa la API de TMDB pero no está respaldado ni certificado por TMDB. Plex es una marca de Plex, Inc.; Philips y Hue son marcas de Signify. Zyvek no está afiliado a ellas. Netflix y el resto de nombres de plataformas pertenecen a sus dueños.</p>
+    <p class="legal" data-i18n="k92">Este producto usa la API de TMDB pero no está respaldado ni certificado por TMDB. Plex es una marca de Plex, Inc.; Philips y Hue son marcas de Signify. Zyvek no está afiliado a ellas. Netflix y el resto de nombres de plataformas pertenecen a sus dueños.</p>
     <p class="legal">© Nexa Project (M. J. Escaño)</p>
   </div>
 </footer>
 
 <script>
 (() => {
-  const EN = {
-    nav_features: 'Features', nav_roadmap: 'Roadmap', nav_faq: 'FAQ',
-    badge: 'Beta · free for Windows',
-    h1: 'Your media center, made for the TV',
-    lead: 'Zyvek plays your Plex libraries in 4K HDR with its own player, builds a Home that fits you and makes your Philips Hue lights follow the picture. All with the remote, from the sofa.',
-    cta_download: 'Download for Windows', cta_notify: 'Notify me about new versions', cta_more: 'What Zyvek does',
-    download_hint: 'Beta version. It is a zip: unpack it into a folder and open Zyvek.exe. The download is not signed, so Windows may show the SmartScreen “unknown publisher” warning.',
-    f_eyebrow: 'Features', f_h2: 'Everything you watch at home, in one place',
-    f_sub: 'Zyvek turns the living-room PC into a real media center. No desktop windows, no mouse, no jumping between apps.',
-    c1_t: 'Its own 4K HDR player', c1_p: 'Plays your Plex libraries without another app: HDR10, converted Dolby Vision, automatic refresh-rate matching and Dolby Atmos or DTS-HD audio to your soundbar.',
-    c2_t: 'A Home that fits you', c2_p: 'Sections like Continue watching, Recently added or Netflix Top 10, with posters or landscape cards, and a menu with only what you use.',
-    c3_t: 'Profiles for the whole house', c3_p: 'Up to 8 profiles, each with its own watchlist, watched state and preferences. Optional PIN and Plex Home profiles imported in one step.',
-    c4_t: 'Search, and we’ll let you know', c4_p: 'Search your libraries, by actors and directors, and also what you don’t have yet. Add it to your watchlist and Zyvek tells you when it arrives.',
-    c5_t: 'Lights that follow the picture', c5_p: 'Built-in Philips Hue Sync: your entertainment area takes the colours of what you’re watching, and in menus you choose: off, fixed colour or synced.',
-    c6_t: 'Made for the remote', c6_p: 'Arrows, OK and Back for everything. On-screen keyboard and typing from your phone with a QR code. The interface size adapts to your TV.',
-    l_eyebrow: 'Philips Hue', l_h2: 'Switch on the room',
-    l_p1: 'Zyvek takes the colours straight from its player, with no screen capture, and sends them to your Hue entertainment area in real time.',
-    l_p2: 'It follows Philips’ guidance on fast brightness changes, and you can set the intensity and maximum brightness.',
-    s_eyebrow: 'First run', s_h2: 'Ready in a few minutes', s_sub: 'Zyvek only asks about what you’ll use.',
-    st1_t: '1 · Tick what you have', st1_p: 'Plex, Philips Hue… Everything else can be added later.',
-    st2_t: '2 · Link Plex with a code', st2_p: 'Scan the QR code with your phone or go to plex.tv/link. Your password never goes through Zyvek.',
-    st3_t: '3 · Pick libraries and profile', st3_p: 'Zyvek tests your servers, suggests categories and creates your profile.',
-    r_eyebrow: 'Roadmap', r_h2: 'Where Zyvek is going', r_sub: 'In phases, with no fixed dates. Each phase builds on the previous one.',
-    r1_t: 'First version', r1_a: 'Plex with its own 4K HDR player', r1_b: 'Home, menu and profiles', r1_c: 'Search, watchlist and notifications', r1_d: 'Philips Hue Sync', r1_e: 'Netflix Top 10 and platform catalogues',
-    r2_t: 'Next', r2_a: 'Local libraries: the PC’s drives and folders', r2_b: 'Jellyfin', r2_c: 'Simkl for what you’ve watched', r2_d: 'Home Assistant: voice control and automations',
-    r3_t: 'Later', r3_a: 'Emby', r3_b: 'Kids profile', r3_c: 'Skip intro and credits',
-    q_eyebrow: 'Questions', q_h2: 'Frequently asked questions',
-    q1: 'Is it free?', a1: 'Yes. Zyvek is free for personal use, with no ads or subscriptions. Its source code is not public.',
-    q2: 'What do I need?', a2: 'A 64-bit Windows 10 or 11 PC connected to the TV and a Plex account with a server. For HDR content, an HDR-capable display. Final requirements will be published with the first version.',
-    q3: 'Do I need Plex Pass?', a3: 'Not to watch your own server at home. Plex requires Plex Pass or Remote Watch Pass to watch servers outside your home from third-party apps, for example a library a friend shares with you. Zyvek explains it when it happens.',
-    q4: 'What about my data?', a4: 'Zyvek has no accounts or servers of its own: your profiles, watchlist and settings stay on your PC. It only connects to the services you choose, such as Plex, TMDB or your Hue bridge.',
-    q5: 'How do I install it?', a5: 'Press “Download for Windows” and get the zip of the latest version. Unpack it into a folder and open Zyvek.exe. It is an unsigned beta: if Windows shows the SmartScreen “unknown publisher” warning, press “More info” and “Run anyway”. After that Zyvek updates itself.',
-    q6: 'How do I report a bug or suggest an idea?', a6: 'Use “Bugs and ideas” at the bottom of this page (you need a free GitHub account), or write to info@zyvek.app. For a security problem, write to info@zyvek.app and do not post it publicly.',
-    l_guide: 'User guide', l_issues: 'Bugs and ideas', l_license: 'License', l_notices: 'Third-party notices', l_security: 'Security', l_privacy: 'Privacy',
-    legal: 'This product uses the TMDB API but is not endorsed or certified by TMDB. Plex is a trademark of Plex, Inc.; Philips and Hue are trademarks of Signify. Zyvek is not affiliated with them. Netflix and other platform names belong to their owners.',
-  };
-  const ES = {};
-  document.querySelectorAll('[data-i18n]').forEach(el => { ES[el.dataset.i18n] = el.textContent; });
-  const META = { es: ['Zyvek · Multimedia Home Center para Windows', 'es'], en: ['Zyvek · Multimedia Home Center for Windows', 'en'] };
-  function setLang(l) {
-    const dict = l === 'en' ? EN : ES;
-    document.querySelectorAll('[data-i18n]').forEach(el => { const v = dict[el.dataset.i18n]; if (v) el.textContent = v; });
-    const cta = document.getElementById('cta-notify'); if (cta) cta.href = 'https://news.zyvek.app/' + l;
-    document.documentElement.lang = META[l][1]; document.title = META[l][0];
-    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
-    try { localStorage.setItem('zyvek-lang', l); } catch (e) {}
-  }
-  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
-  let saved = null; try { saved = localStorage.getItem('zyvek-lang'); } catch (e) {}
-  const q = new URLSearchParams(location.search).get('lang'); if (q === 'es' || q === 'en') saved = q;
-  setLang(saved || ((navigator.language || 'es').toLowerCase().startsWith('es') ? 'es' : 'en'));
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+/* language */
+const EN={"k0": "Highlights", "k1": "Cinema", "k2": "Lights", "k3": "Roadmap", "k4": "Download", "k5": "Your PC, turned into the <em>cinema</em> of your TV.", "k6": "Download for Windows", "k7": "See what it does", "k8": "Free beta · Windows 10 and 11 · Plex", "k9": "Turn on the TV. That’s it.", "k10": "Zyvek starts full screen and runs on the remote alone.", "k11": "The highlights.", "k12": "Take a closer look", "k13": "<b>Its own 4K HDR player.</b>Your Plex libraries without another app, with Dolby Atmos and DTS-HD to your soundbar.", "k14": "<b>A Home that fits you.</b>Continue watching, recently added, the Netflix Top 10… each row landscape or portrait.", "k15": "<b>Your whole library, at hand.</b>Browse, filter and sort your films and shows with the remote’s arrows.", "k16": "<b>Title pages that make you want to press play.</b>Full-screen backdrop, cast, and audio and subtitles at hand.", "k17": "<b>Profiles for the whole house.</b>Up to 8, each with its own lists, watched state and neon avatar.", "k18": "<b>Lights that follow the picture.</b>Built-in Philips Hue: the room takes the colour of what you’re watching.", "k19": "<b>Made for the remote.</b>Arrows, OK and Back. The menu lights up when you need it and goes away when you don’t.", "k20": "Player", "k21": "Cinema at home.<br>The real thing.", "k22": "Zyvek plays with its own engine: <b>HDR10</b>, converted Dolby Vision, automatic refresh-rate matching and full surround sound.", "k23": "Full screen. Nothing on top.", "k24": "The controls appear when you touch the remote and go away on their own.", "k25": "HDR10 and converted Dolby Vision", "k26": "channels with Dolby Atmos and DTS-HD passthrough", "k27": "profiles, each with its own Home and lists", "k28": "no ads, no subscriptions", "k29": "Light up<br>the room.", "k30": "Zyvek takes the colour straight from the film, with no screen capture, and sends it to your lights in real time.", "k31": "Made for the remote", "k32": "Four arrows.<br>One OK.", "k33": "You get around all of Zyvek with the arrows. Whatever is selected <b>lights up like a neon tube</b>, so you can see it from across the room.", "k34": "On-screen keyboard", "k35": "Type from your phone", "k36": "Configurable menu button", "k37": "For the whole house", "k38": "Who’s<br>watching?", "k39": "Each with their own Home, lists and watched state. A PIN if needed, and Plex Home profiles imported in one step.", "k40": "Up to 8 profiles", "k41": "Neon avatars", "k42": "Optional PIN", "k43": "Search, and we’ll let you know", "k44": "First run", "k45": "Ready in a couple<br>of minutes.", "k46": "Tell it what you have", "k47": "Your Plex server. One question per screen.", "k48": "Link Plex with a code", "k49": "Scan the QR code with your phone. Your password never goes through Zyvek.", "k50": "Create your profile", "k51": "Name, avatar and on to watching. Everything else, whenever you like.", "k52": "Where it’s going.", "k53": "Now · beta", "k54": "First version", "k55": "Plex with a 4K HDR player", "k56": "Home, menu and profiles", "k57": "Search, lists and notifications", "k58": "Netflix Top 10", "k59": "Skip intro and next episode", "k60": "Next", "k61": "More sources", "k62": "Folders on this PC and on the network", "k63": "Later", "k64": "More for the house", "k65": "Kids profile", "k66": "Coming soon", "k67": "Games", "k68": "Your games library, on the same TV and with the same remote", "k69": "Tonight, cinema.", "k70": "Free, no accounts and no ads. Unpack it, open Zyvek.exe and grab the remote.", "k71": "Notify me about new versions", "k72": "Unsigned beta: it is a zip, unpack it and open Zyvek.exe. Windows may show the SmartScreen “unknown publisher” warning.", "k73": "Questions.", "k74": "Is it free?", "k75": "Yes. Zyvek is free for personal use, with no ads or subscriptions.", "k76": "What do I need?", "k77": "A 64-bit Windows 10 or 11 PC connected to the TV and a Plex server. For HDR, an HDR-capable display.", "k78": "Do I need Plex Pass?", "k79": "Not to watch your own server at home.", "k80": "What about my data?", "k81": "Zyvek has no accounts or servers of its own: your profiles, watchlist and settings stay on your PC. It only connects to the services you choose, such as Plex, TMDB or your Hue bridge.", "k82": "How do I install it?", "k83": "Press “Download for Windows” and get the zip of the latest version. Unpack it into a folder and open Zyvek.exe. It is an unsigned beta: if Windows shows the SmartScreen “unknown publisher” warning, press “More info” and “Run anyway”. After that Zyvek updates itself.", "k84": "How do I report a bug or suggest an idea?", "k85": "Use “Bugs and ideas” at the bottom of this page (you need a free GitHub account), or write to info@zyvek.app. For a security problem, write to info@zyvek.app and do not post it publicly.", "k86": "User guide", "k87": "Bugs and ideas", "k88": "License", "k89": "Third-party notices", "k90": "Security", "k91": "Privacy", "k92": "This product uses the TMDB API but is not endorsed or certified by TMDB. Plex is a trademark of Plex, Inc.; Philips and Hue are trademarks of Signify. Zyvek is not affiliated with them. Netflix and other platform names belong to their owners."}, STMT_EN="No mouse. No windows. No jumping from one app to another. Just the *remote, the *sofa and whatever you feel like *watching.", NAMES={es:['Reproductor','Inicio','Explorar','Fichas','Perfiles','Luces','Mando'],en:['Player','Home','Browse','Title pages','Profiles','Lights','Remote']},
+ NOTES={es:['Bajo el agua, todo azul.','Un partido, la sala en verde.','Un atardecer que llena la pared.'],en:['Under the sea, all blue.','A match, the room goes green.','A sunset that fills the wall.']},
+ META={es:'Zyvek · Multimedia Home Center para Windows',en:'Zyvek · Multimedia Home Center for Windows'};
+const ES={}; $$('[data-i18n]').forEach(el=>ES[el.dataset.i18n]=el.innerHTML);
+const STMT_ES=$('#stmt').textContent;
+let LANG='es';
+
+const clamp = (v,a=0,b=1) => Math.min(b,Math.max(a,v));
+const lerp = (a,b,t) => a+(b-a)*t;
+const ease = t => 1-Math.pow(1-t,3);
+const prog = el => { const r=el.getBoundingClientRect(); return clamp(-r.top/(r.height-innerHeight)); };
+
+/* ignite the hero mark */
+requestAnimationFrame(()=>setTimeout(()=>$('#hero').classList.add('lit'),250));
+
+/* reveal on enter */
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target); const c=e.target.querySelector('[data-count]'); if(c) count(c);} }),{threshold:.25,rootMargin:'0px 0px -8% 0px'});
+$$('.rv').forEach(el=>io.observe(el));
+function count(el){ const to=parseFloat(el.dataset.count), dec=(el.dataset.count.split('.')[1]||'').length; if(RM){el.textContent=to.toFixed(dec);return;} const t0=performance.now(); const f=t=>{const k=ease(clamp((t-t0)/1400)); el.textContent=(to*k).toFixed(dec); if(k<1)requestAnimationFrame(f)}; requestAnimationFrame(f); }
+
+/* statement: split into words */
+const st=$('#stmt'); let words=[];
+function splitStmt(t){ st.innerHTML=t.split(' ').map(w=>w.startsWith('*')?`<span class="w a">${w.slice(1)}</span>`:`<span class="w">${w}</span>`).join(' '); words=$$('#stmt .w'); }
+splitStmt(STMT_ES);
+
+/* gallery */
+const slides=$$('.slide'), tabs=$('#tabs'), names=NAMES.es;
+names.forEach((n,i)=>{const b=document.createElement('button');b.role='tab';b.innerHTML='<span class="nm">'+n+'</span><span class="prog"></span>';b.onclick=()=>go(i,true);tabs.insertBefore(b,$('#pp'))});
+const tbtn=$$('#tabs [role=tab]'); let cur=0,playing=!RM,t0=performance.now(),DUR=5200,galleryVisible=false;
+function go(i,user){cur=(i+slides.length)%slides.length;t0=performance.now();
+  const w=slides[0].getBoundingClientRect().width+28; $('#slides').style.transform=`translateX(${-cur*w}px)`;
+  slides.forEach((s,k)=>s.classList.toggle('on',k===cur)); tbtn.forEach((b,k)=>{b.setAttribute('aria-selected',k===cur);b.querySelector('.prog').style.width='0'}); }
+$('#pp').onclick=()=>{playing=!playing;t0=performance.now();$('#pp').textContent=playing?'❚❚':'▶';$('#pp').setAttribute('aria-label',LANG==='en'?(playing?'Pause':'Play'):(playing?'Pausar':'Reproducir'))};
+new IntersectionObserver(es=>galleryVisible=es[0].isIntersecting,{threshold:.3}).observe($('#gallery'));
+go(0); addEventListener('resize',()=>go(cur));
+
+/* lights scenes */
+const scenes=[
+  {glow:'linear-gradient(90deg,#0f6f9a,#2fb6d6 50%,#0c5f8a)',wash:'radial-gradient(55% 70% at 50% 42%,rgba(40,170,215,.55),rgba(20,90,140,.25) 45%,transparent 75%)',note:'Bajo el agua, todo azul.'},
+  {glow:'linear-gradient(90deg,#3f9a1c,#8fd63a 50%,#4aa820)',wash:'radial-gradient(55% 70% at 50% 42%,rgba(120,210,50,.5),rgba(50,130,30,.22) 45%,transparent 75%)',note:'Un partido, la sala en verde.'},
+  {glow:'linear-gradient(90deg,#ff5a1e,#ffa050 50%,#e0461e)',wash:'radial-gradient(55% 70% at 50% 42%,rgba(255,130,50,.55),rgba(200,60,30,.25) 45%,transparent 75%)',note:'Un atardecer que llena la pared.'}];
+let scene=-1; const roomImgs=$$('#roomScreen img'), dots=$$('#sceneDots span');
+function setScene(i){ if(i===scene)return; scene=i; const s=scenes[i]; $('#wash').style.background=s.wash; $('#glow').style.background=s.glow; roomImgs.forEach((im,k)=>im.style.opacity=k===i?1:0); dots.forEach((d,k)=>d.classList.toggle('on',k===i)); $('#sceneNote').textContent=NOTES[LANG][i]; }
+setScene(0);
+
+/* remote: focus walks the rail */
+const posters=$$('#rail .poster'), keys=Object.fromEntries($$('#pad .k').map(k=>[k.dataset.k,k]));
+let fi=-1; function focusTo(i){ if(i===fi)return; const dir=i>fi?'right':'left'; fi=i; posters.forEach((p,k)=>p.classList.toggle('f',k===Math.min(i,3))); const k=keys[i===4?'ok':dir]; k.classList.add('on'); setTimeout(()=>k.classList.remove('on'),260); }
+
+
+function setLang(l){ LANG=l; const d=l==='en'?EN:ES;
+  $$('[data-i18n]').forEach(el=>{const v=d[el.dataset.i18n]; if(v!=null) el.innerHTML=v;});
+  splitStmt(l==='en'?STMT_EN:STMT_ES);
+  $$('#tabs [role=tab] .nm').forEach((el,i)=>el.textContent=NAMES[l][i]);
+  if(scene>=0) $('#sceneNote').textContent=NOTES[l][scene];
+  const n=$('#cta-notify'); if(n) n.href='https://news.zyvek.app/'+l;
+  document.documentElement.lang=l; document.title=META[l];
+  $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
+  try{localStorage.setItem('zyvek-lang',l)}catch(e){}
+}
+$$('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+{ let saved=null; try{saved=localStorage.getItem('zyvek-lang')}catch(e){}
+  const q=new URLSearchParams(location.search).get('lang'); if(q==='es'||q==='en') saved=q;
+  setLang(saved||((navigator.language||'es').toLowerCase().startsWith('es')?'es':'en')); }
+/* main loop */
+const vid=$('#scrOff'); let vStarted=false; vid.addEventListener('ended',()=>setTimeout(()=>{if(vStarted)$('#tv').classList.add('booted')},500)); if(RM){vid.removeAttribute('src');$('#tv').classList.add('booted');}
+const bar=$('#bar'), hero=$('#hero'), copy=$('#heroCopy'), tvw=$('#tvwrap'), tv=$('#tv'), on=$('#scrOn'), amb=$('#ambient'), cap=$('#heroCap');
+const grow=$('#grow'), gm=$('#growMedia'), go2=$('#growOver'), stmt=$('#statement'), lights=$('#luces'), tl=$('#tl'), tlBox=$('#timeline'), phases=$$('.phase'), remote=$('.remote-sec');
+function frame(now){
+  bar.classList.toggle('solid',scrollY>40);
+  /* hero: copy lifts away, TV rises flat-on and switches on */
+  const h=prog(hero);
+  const a=clamp(h/.35), b=clamp((h-.15)/.5), c=clamp((h-.55)/.2), d=clamp((h-.78)/.18);
+  copy.style.opacity=1-ease(a); copy.style.transform=`translateY(${-ease(a)*120}px) scale(${1-a*.08})`;
+  
+  const y=lerp(58,0,ease(b))-6*ease(d), rx=lerp(42,0,ease(b)), sc=lerp(.7,1,ease(b))*lerp(1,.94,ease(d));
+  tvw.style.transform=`translate(-50%,calc(-50% + ${y}vh))`;
+  tv.style.transform=`rotateX(${rx}deg) scale(${sc})`;
+  if(h>.12&&!vStarted){vStarted=true;vid.currentTime=0;const pr=vid.play();if(pr&&pr.catch)pr.catch(()=>tv.classList.add('booted'));}
+  if(h<.01&&vStarted){vStarted=false;vid.pause();vid.currentTime=0;tv.classList.remove('booted');}
+  cap.style.opacity=tv.classList.contains('booted')?Math.max(ease(d),.0001):0; cap.style.transition='opacity .8s'; cap.style.transform=`translateY(${(1-ease(d))*20}px)`;
+  /* statement words */
+  const sp=prog(stmt); const n=Math.round(clamp((sp-.05)/.8)*words.length);
+  words.forEach((w,i)=>w.classList.toggle('on',i<n));
+  /* frame grows to full bleed */
+  const g=prog(grow), ge=ease(clamp(g/.7));
+  const ix=lerp(14,0,ge), iy=lerp(18,0,ge), r=lerp(28,0,ge);
+  gm.style.clipPath=`inset(${iy}% ${ix}% ${iy}% ${ix}% round ${r}px)`;
+  go2.style.opacity=clamp((g-.6)/.25);
+  /* lights */
+  const lp=prog(lights); setScene(Math.min(2,Math.floor(lp*3)));
+  /* remote */
+  const rr=remote.getBoundingClientRect(); const rp=clamp((innerHeight*.85-rr.top)/(rr.height*.9));
+  if(rp>0) focusTo(Math.min(4,Math.floor(rp*5)));
+  /* roadmap tube */
+  const tr=tlBox.getBoundingClientRect(); const tp=clamp((innerHeight*.6-tr.top)/tr.height);
+  tl.setAttribute('stroke-dashoffset',100-tp*100);
+  phases.forEach(p=>{const pr=p.getBoundingClientRect(); p.classList.toggle('on',pr.top<innerHeight*.6)});
+  /* gallery autoplay */
+  if(playing&&galleryVisible){ const k=(now-t0)/DUR; tbtn[cur].querySelector('.prog').style.width=clamp(k)*100+'%'; if(k>=1) go(cur+1); } else if(!galleryVisible) t0=now-(parseFloat(tbtn[cur].querySelector('.prog').style.width)||0)/100*DUR;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
 })();
 </script>
 </body>
